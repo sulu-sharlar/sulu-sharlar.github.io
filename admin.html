@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Админка — Sulu Sharlar</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+:root{--bg:#1d1418;--s1:#2a1d23;--s2:#35252d;--line:#4a3540;--text:#fbeef2;--muted:#c3a8b2;--acc:#e8899f;--ok:#3ad07f;--red:#ff6b6b;--wa:#25d366}
+body{background:var(--bg);color:var(--text);font:400 15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}a{color:inherit}
+.wrap{max-width:920px;margin:0 auto;padding:0 14px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:11px;font-size:16px;padding:10px 12px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--acc)}
+.fld{display:grid;gap:5px;font-size:13px;color:var(--muted);margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.row>.fld{flex:1;min-width:130px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;padding:0 15px;border-radius:11px;background:var(--acc);color:#2a1018;font-weight:700}
+.btn.s{background:var(--s2);color:var(--text)}.btn.r{background:transparent;color:var(--red);border:1px solid var(--line)}.btn.g{background:var(--ok);color:#06210f}
+.muted{color:var(--muted);font-size:13px}
+.gate{max-width:380px;margin:12vh auto;padding:0 18px;text-align:center}
+.gate h1{font-size:24px;margin:10px 0 6px}.gate p{color:var(--muted);margin-bottom:18px}
+.bar{position:sticky;top:0;z-index:5;background:var(--s1);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:10px;height:58px}.bar b{flex:1;font-size:17px}
+.tabs{display:flex;gap:6px;overflow:auto;padding:12px 0}
+.tab{height:38px;padding:0 14px;border-radius:99px;background:var(--s1);border:1px solid var(--line);white-space:nowrap;font-weight:600}
+.tab.on{background:var(--acc);color:#2a1018;border-color:var(--acc)}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.card h3{font-size:16px;margin-bottom:10px}
+.it{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start}
+.sw{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);white-space:nowrap}
+.sw input{width:20px;height:20px}
+.ord{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.ord.new{border-color:var(--acc)}
+.ord .oh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.ord time{color:var(--muted);font-size:13px;width:100%}
+.ord ul{list-style:none;display:grid;gap:4px;font-size:14px}.ord li span{color:var(--muted)}
+.bdg{background:var(--s2);border-radius:99px;padding:3px 10px;font-size:12px}
+.save{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:18px 0}
+.save .btn{width:100%;height:50px;font-size:16px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,100px);background:var(--text);color:var(--bg);padding:12px 18px;border-radius:99px;font-weight:700;transition:transform .3s;z-index:9}
+.toast.on{transform:translate(-50%,0)}
+.warn{background:#4a2a1a;border:1px solid #8a5a2a;color:#ffd9b0;border-radius:14px;padding:12px 14px;margin:12px 0;font-size:14px}
+.dot{display:inline-block;width:18px;height:18px;border-radius:50%;border:1px solid var(--line);vertical-align:middle;margin-right:2px}
+</style>
+</head>
+<body>
+<div class="gate" id="gate">
+ <div style="font-size:56px">🎈</div>
+ <h1>Админка Sulu Sharlar</h1>
+ <p>Заказы, каталог, цены и акции сайта</p>
+ <label class="fld" style="text-align:left">Пароль<input id="pass" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false"></label>
+ <button class="btn" id="loginBtn" style="width:100%">Войти</button>
+ <p class="muted" id="gateMsg" style="margin-top:12px"></p>
+</div>
+
+<div id="app" hidden>
+ <div class="bar"><div class="wrap"><b>🎈 Sulu Sharlar</b><a class="btn s" href="index.html" target="_blank" rel="noopener">Сайт ↗</a><button class="btn s" id="outBtn">Выйти</button></div></div>
+ <div class="wrap">
+  <div class="tabs" id="tabs"></div>
+  <div id="view"></div>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="js/store.js"></script>
+<script>
+(function(){
+'use strict';
+var D=null,tab='orders',orders=[];
+function $(s){return document.querySelector(s);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on');},2400);}
+var TABS=[['orders','📥 Заказы'],['items','🎈 Каталог'],['promo','🔥 Акции'],['info','📝 Контакты и тексты'],['faq','❓ Вопросы'],['set','⚙️ Настройки']];
+
+function gate(){ $('#gate').hidden=false;$('#app').hidden=true; }
+function start(){ $('#gate').hidden=true;$('#app').hidden=false;
+ Store.load(true).then(function(d){D=d;paint();}); }
+$('#loginBtn').onclick=function(){var p=$('#pass').value.trim();if(!p)return;$('#gateMsg').textContent='Проверяю…';
+ Store.login(p).then(start).catch(function(e){$('#gateMsg').textContent=e.code==='unknown site'||e.status===404?'Сервер для этого сайта ещё не подключён. Попросите разработчика добавить сайт «sulusharlar» в sites-api.':'Ошибка: '+e.message;});};
+$('#pass').onkeydown=function(e){if(e.key==='Enter')$('#loginBtn').click();};
+$('#outBtn').onclick=function(){Store.logout();gate();};
+
+function paint(){ $('#tabs').innerHTML=TABS.map(function(t){return '<button class="tab'+(tab===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>';}).join('');
+ var v=$('#view');
+ if(tab==='orders'){v.innerHTML='<p class="muted">Загружаю заказы…</p>';Store.listOrders(300).then(function(l){orders=l||[];v.innerHTML=orders.length?orders.map(ordHtml).join(''):'<div class="card">Заказов с сайта пока нет. Все заказы также приходят вам в WhatsApp.</div>';}).catch(function(e){v.innerHTML='<div class="warn">Не удалось загрузить заказы: '+esc(e.message)+'</div>';});return;}
+ if(tab==='items')v.innerHTML=D.items.map(itemHtml).join('')+'<button class="btn s" data-act="addItem" style="width:100%;margin-bottom:8px">+ Добавить набор</button>'+saveBtn();
+ if(tab==='promo')v.innerHTML='<div class="card"><label class="sw"><input type="checkbox" data-k="promo.on" '+(D.promo.on?'checked':'')+'> Показывать блок «Акции»</label></div>'+D.promo.items.map(promoHtml).join('')+'<button class="btn s" data-act="addPromo" style="width:100%;margin-bottom:8px">+ Добавить акцию</button>'+saveBtn();
+ if(tab==='info'){var s=D.settings;v.innerHTML='<div class="card"><h3>Контакты</h3>'+fld('WhatsApp (только цифры, 7…)','settings.wa',s.wa)+fld('Телефон для показа','settings.phone',s.phone)+fld('Адрес','settings.address',s.address)+fld('Режим работы','settings.hours',s.hours)+fld('Instagram (без @)','settings.instagram',s.instagram)+fld('Instagram оформления','settings.decor',s.decor)+fld('Ссылка 2ГИС','settings.gis',s.gis)+area('Текст про доставку','settings.delivery',s.delivery)+'</div>'+
+  '<div class="card"><h3>Главный экран</h3>'+fld('Заголовок (2 последних слова выделяются)','hero.title',D.hero.title)+area('Подзаголовок','hero.sub',D.hero.sub)+'</div>'+
+  '<div class="card"><h3>Обучение</h3><label class="sw" style="margin-bottom:10px"><input type="checkbox" data-k="course.on" '+(D.course.on?'checked':'')+'> Показывать блок</label>'+fld('Название','course.title',D.course.title)+area('Описание','course.text',D.course.text)+'</div>'+saveBtn();}
+ if(tab==='faq')v.innerHTML=D.faq.map(function(f,i){return '<div class="card">'+fld('Вопрос','faq.'+i+'.q',f.q)+area('Ответ','faq.'+i+'.a',f.a)+'<button class="btn r" data-act="delFaq" data-i="'+i+'">Удалить</button></div>';}).join('')+'<button class="btn s" data-act="addFaq" style="width:100%;margin-bottom:8px">+ Добавить вопрос</button>'+
+  '<h3 style="margin:20px 0 10px">Отзывы на сайте</h3><p class="muted" style="margin-bottom:10px">Добавляйте только настоящие отзывы клиентов.</p>'+D.reviews.map(function(r,i){return '<div class="card">'+fld('Имя','reviews.'+i+'.name',r.name)+area('Текст','reviews.'+i+'.text',r.text)+'<button class="btn r" data-act="delRev" data-i="'+i+'">Удалить</button></div>';}).join('')+'<button class="btn s" data-act="addRev" style="width:100%;margin-bottom:8px">+ Добавить отзыв</button>'+saveBtn();
+ if(tab==='set'){v.innerHTML='<div class="card"><h3>🔔 Уведомления в Telegram</h3><p class="muted" id="tgSt">Проверяю…</p></div><div class="card"><h3>Пароль</h3><div class="row"><label class="fld">Новый пароль<input id="p1" type="password" autocomplete="new-password"></label><button class="btn" data-act="pass">Сменить</button></div></div><div class="card"><h3>Сброс</h3><p class="muted" style="margin-bottom:10px">Вернуть каталог и тексты к исходным.</p><button class="btn r" data-act="reset">Сбросить</button></div>';paintTg();}
+}
+function saveBtn(){return '<div class="save"><button class="btn" data-act="save">💾 Сохранить изменения</button></div>';}
+function fld(l,k,v){return '<label class="fld">'+esc(l)+'<input data-k="'+k+'" value="'+esc(v)+'"></label>';}
+function area(l,k,v){return '<label class="fld">'+esc(l)+'<textarea rows="3" data-k="'+k+'">'+esc(v)+'</textarea></label>';}
+function itemHtml(x,i){var opts=D.groups.map(function(g){return '<option value="'+esc(g.id)+'"'+(g.id===x.grp?' selected':'')+'>'+esc(g.name)+'</option>';}).join('');
+ return '<div class="card"><div class="it"><div>'+fld('Название','items.'+i+'.name',x.name)+'</div><label class="sw"><input type="checkbox" data-k="items.'+i+'.on" '+(x.on?'checked':'')+'> На сайте</label></div>'+
+ area('Описание','items.'+i+'.desc',x.desc)+'<div class="row"><label class="fld">Цена, ₸ (0 = по запросу)<input type="number" data-k="items.'+i+'.price" value="'+x.price+'"></label><label class="fld">Раздел<select data-k="items.'+i+'.grp">'+opts+'</select></label></div>'+
+ '<div class="row"><label class="fld">Цвета шаров (через запятую) '+x.colors.map(function(c){return '<span class="dot" style="background:'+esc(c)+'"></span>';}).join('')+'<input data-k="items.'+i+'.colors" value="'+esc(x.colors.join(', '))+'"></label></div>'+
+ fld('Ссылка на фото (необязательно, вместо рисунка)','items.'+i+'.img',x.img)+
+ '<div class="row"><button class="btn s" data-act="up" data-i="'+i+'">↑</button><button class="btn s" data-act="down" data-i="'+i+'">↓</button><button class="btn r" data-act="delItem" data-i="'+i+'">Удалить</button></div></div>';}
+function promoHtml(x,i){return '<div class="card"><div class="row">'+'<label class="fld">Метка<input data-k="promo.items.'+i+'.tag" value="'+esc(x.tag)+'"></label><label class="fld">Цена, ₸<input type="number" data-k="promo.items.'+i+'.price" value="'+x.price+'"></label><label class="fld">Старая цена<input type="number" data-k="promo.items.'+i+'.old" value="'+(x.old||0)+'"></label></div>'+fld('Название','promo.items.'+i+'.title',x.title)+area('Описание','promo.items.'+i+'.text',x.text)+'<button class="btn r" data-act="delPromo" data-i="'+i+'">Удалить</button></div>';}
+function ordHtml(o){var d=new Date(o.created_at),ph=String(o.phone||'').replace(/\D/g,'');if(ph[0]==='8')ph='7'+ph.slice(1);
+ return '<div class="ord'+(o.status==='new'?' new':'')+'"><div class="oh"><b>'+esc(o.name||'Без имени')+'</b><span class="bdg">'+(o.status==='done'?'✅ Выполнен':o.status==='work'?'🎈 В работе':'🆕 Новый')+'</span><time>№'+o.id+' · '+d.toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</time></div>'+
+ '<ul><li><span>Телефон:</span> '+esc(o.phone||'—')+'</li><li><span>Заказ:</span> '+esc(o.service||'')+'</li>'+(o.comment?'<li><span>Детали:</span> '+esc(o.comment)+'</li>':'')+'</ul>'+
+ '<div class="row" style="margin-top:10px">'+(ph?'<a class="btn" style="background:var(--wa);color:#fff" href="https://wa.me/'+ph+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'<button class="btn s" data-st="work" data-id="'+o.id+'">В работе</button><button class="btn s" data-st="done" data-id="'+o.id+'">Выполнен</button></div></div>';}
+function setK(k,v){var p=k.split('.'),o=D;for(var i=0;i<p.length-1;i++)o=o[p[i]];var last=p[p.length-1];
+ if(last==='price'||last==='old')v=+v||0; if(last==='colors')v=String(v).split(',').map(function(s){return s.trim();}).filter(Boolean); o[last]=v;}
+document.addEventListener('input',function(e){var k=e.target.dataset.k;if(!k)return;setK(k,e.target.type==='checkbox'?e.target.checked:e.target.value);});
+document.addEventListener('change',function(e){var k=e.target.dataset.k;if(k&&e.target.type==='checkbox')setK(k,e.target.checked);});
+document.addEventListener('click',function(e){var t=e.target.closest('[data-tab],[data-act],[data-st]');if(!t)return;var i=+t.dataset.i;
+ if(t.dataset.tab){tab=t.dataset.tab;paint();return;}
+ if(t.dataset.st){Store.setStatus(t.dataset.id,t.dataset.st).then(function(){toast('Статус обновлён');paint();}).catch(function(x){toast('Ошибка: '+x.message);});return;}
+ var a=t.dataset.act;
+ if(a==='save'){t.disabled=true;Store.save(D).then(function(){toast('✅ Сохранено — сайт обновлён');}).catch(function(x){toast('Ошибка: '+x.message);}).then(function(){t.disabled=false;});return;}
+ if(a==='addItem')D.items.push({id:'i'+Date.now().toString(36),grp:(D.groups[0]||{}).id,name:'Новый набор',desc:'',price:0,colors:['#f6c9d4','#ffffff','#d9b26b'],on:true,img:''});
+ if(a==='delItem'&&confirm('Удалить «'+D.items[i].name+'»?'))D.items.splice(i,1);
+ if(a==='up'&&i>0)D.items.splice(i-1,0,D.items.splice(i,1)[0]);
+ if(a==='down'&&i<D.items.length-1)D.items.splice(i+1,0,D.items.splice(i,1)[0]);
+ if(a==='addPromo')D.promo.items.push({tag:'Акция',title:'Новая акция',text:'',price:0,old:0});
+ if(a==='delPromo')D.promo.items.splice(i,1);
+ if(a==='addFaq')D.faq.push({q:'Новый вопрос',a:''});if(a==='delFaq')D.faq.splice(i,1);
+ if(a==='addRev')D.reviews.push({name:'',text:' '});if(a==='delRev')D.reviews.splice(i,1);
+ if(a==='pass'){var p=$('#p1').value.trim();if(p.length<6){toast('Минимум 6 символов');return;}Store.changePassword(p).then(function(){toast('Пароль изменён');}).catch(function(x){toast('Ошибка: '+x.message);});return;}
+ if(a==='reset'){if(confirm('Точно сбросить?'))Store.reset().then(function(d){D=d;toast('Сброшено');paint();});return;}
+ paint();});
+function paintTg(){Store.tgInfo().then(function(r){var el=$('#tgSt');el.innerHTML=(r.chats?'Подключено телефонов: '+r.chats+'. ':'Пока не подключено. ')+'Новые заказы с сайта будут приходить вам в Telegram.<br><br><button class="btn g" id="tgOn">'+(r.chats?'Подключить ещё телефон':'Подключить Telegram')+'</button>';
+ $('#tgOn').onclick=function(){var w=window.open('about:blank','_blank');Store.tgLink().then(function(x){if(w)w.location.href=x.url;else location.href=x.url;}).catch(function(x){if(w)w.close();toast('Ошибка: '+x.message);});};}).catch(function(){$('#tgSt').textContent='Telegram пока недоступен.';});}
+if(Store.authed())start();else gate();
+})();
+</script>
+</body>
+</html>
