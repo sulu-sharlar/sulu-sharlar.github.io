@@ -17,7 +17,7 @@
       p1: card('DZpguCsMUZN'), p2: card('Deo5lvpu1MG'), p3: card('DTE0vj_iJ4D')
     },
     groups: {
-      vypiska: card('Dbu5vbFOkaQ'), women: card('DapiLQ0DtSP'), men: card('DKsAcytomdA'), boys: card('DUDOq0MjCfw'),
+      vypiska: card('Dbu5vbFOkaQ'), vyp_girl: card('Dbu5vbFOkaQ'), vyp_boy: card('DapkwWdjjdq'), women: card('DapiLQ0DtSP'), men: card('DKsAcytomdA'), boys: card('DUDOq0MjCfw'),
       girls: card('DE7H1B4uu8c'), decor: card('DTE0vj_iJ4D'), gender: card('Dacofpkk63Q')
     },
     promo: [promo('Df6xHx4OUuW'), promo('DgFNnjYjugG'), promo('DgFHfQ8DraD')],

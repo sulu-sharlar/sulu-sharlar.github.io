@@ -285,6 +285,7 @@ footer .logo b{color:#f7c8d4}
 }
 @media(min-width:1400px){.wrap{max-width:1260px}}
 /* --- простая структура: категории + доставка --- */
+
 #cats{padding-top:60px;scroll-margin-top:70px}#delivery{scroll-margin-top:70px}
 .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .ct{position:relative;display:block;height:230px;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:left;padding:0;transition:transform .25s,box-shadow .25s;color:#fff}
@@ -320,6 +321,8 @@ footer .logo b{color:#f7c8d4}
  #cats{padding-top:34px}
 }
 @media(max-width:560px){.dlv{grid-template-columns:1fr}.stats{display:none}.dv{padding:18px;display:grid;grid-template-columns:48px 1fr;gap:0 14px}.dv .ic{grid-row:1/3;margin:0;width:48px;height:48px}.dv h4{margin:2px 0 2px}}
+.ct.promoT{background:linear-gradient(150deg,#e8899f,#b9506b)}
+@media(min-width:1100px){.cats{grid-template-columns:repeat(5,1fr)}.ct{height:210px}.ct .tx b{font-size:19px}}
 </style>
 </head>
 <body>
@@ -466,8 +469,8 @@ footer .logo b{color:#f7c8d4}
 <button class="cbar" id="cbar" type="button" aria-label="Оформить заказ"><span><small id="cbarN">1 набор</small><b id="cbarT">0 ₸</b></span><span class="go">Оформить заказ →</span></button>
 <div class="toast" id="toast"></div>
 
-<script src="js/pics.js?v=4"></script>
-<script src="js/store.js?v=4"></script>
+<script src="js/pics.js?v=5"></script>
+<script src="js/store.js?v=5"></script>
 <script>
 (function(){
 'use strict';
@@ -541,8 +544,10 @@ function renderTabs(){var g=[{id:'all',name:'Все',icon:'✨'}].concat(D.group
 function gs(x){return x.grps&&x.grps.length?x.grps:[x.grp];}
 function inG(x,g){return g==='all'||gs(x).indexOf(g)>=0;}
 function gobj(id){for(var i=0;i<D.groups.length;i++)if(D.groups[i].id===id)return D.groups[i];return null;}
-function renderCats(){var used={};
- $('#catTiles').innerHTML=D.groups.map(function(g,gi){var its=D.items.filter(function(x){return x.on&&inG(x,g.id);}),u=g.img||((window.SS_PICS||{}).groups||{})[g.id]||'';
+function renderCats(){var used={},P=D.promo,pt='';
+ if(P.on&&P.items.length){var pu=(P.items[0]&&P.items[0].img)||PPIC[0]||'';if(pu)used[pu]=1;
+  pt='<a class="ct promoT rv" href="#promo"><div class="art">'+cluster(['#e8899f','#ffffff','#d9b26b'],150,230,4)+'</div>'+(pu?'<img src="'+esc(pu)+'" alt="Акции" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'<span class="ico">🔥</span><span class="n">'+P.items.length+' '+(P.items.length===1?'акция':P.items.length<5?'акции':'акций')+'</span><span class="tx"><b>Акции</b><small>Наборы по выгодной цене</small></span></a>';}
+ $('#catTiles').innerHTML=pt+D.groups.map(function(g,gi){var its=D.items.filter(function(x){return x.on&&inG(x,g.id);}),u=g.img||((window.SS_PICS||{}).groups||{})[g.id]||'';
   if(!u)for(var k=0;k<its.length;k++)if(its[k].img&&!used[its[k].img]){u=its[k].img;break;}
   if(u)used[u]=1;var col=g.colors&&g.colors.length?g.colors:['#f6c9d4','#ffffff','#d9b26b'];
   return '<button type="button" class="ct rv" data-g="'+esc(g.id)+'" data-jump="1" style="background:linear-gradient(160deg,'+shade(col[0],.55)+','+shade(col[1]||col[0],.75)+')">'+
