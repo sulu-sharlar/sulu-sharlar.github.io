@@ -1,12 +1,12 @@
 /* Sulu Sharlar — слой данных.
-   Цены, тексты, заявки и вход в админку хранятся на отдельном сервере sites-api (Cloudflare Worker + D1).
+   Каталог, цены, тексты, заказы (CRM) и вход в админку хранятся на собственном сервере сайта.
    Если сервер недоступен, сайт берёт данные из data/site.json (или из последней сохранённой копии).
 */
 window.Store = (function () {
   'use strict';
 
-  var API = 'https://vertebra-api.tamerlankajrolla2.workers.dev', SITE = 'sulusharlar';
-  var LS_DATA = 'ss_data', LS_TOK = 'ss_token';
+  var API = 'https://sulu-api.tamerlankajrolla2.workers.dev';
+  var LS_DATA = 'ss_data2', LS_TOK = 'ss_token2';
 
   function ls(k, v) {
     try {
@@ -20,25 +20,23 @@ window.Store = (function () {
 
   function req(path, opt) {
     opt = opt || {};
-    var h = { 'Content-Type': 'application/json' };
+    var h = {};
     if (opt.auth && authed()) h.Authorization = 'Bearer ' + token.token;
     var body = opt.body;
-    if (body !== undefined && typeof body !== 'string') body = JSON.stringify(body);
-    return fetch(API + path + (path.indexOf('?') < 0 ? '?' : '&') + 'site=' + SITE, {
-      method: opt.method || 'GET', headers: h, cache: 'no-store', body: body
-    }).then(function (r) {
-      return r.text().then(function (t) {
-        var d = null; try { d = t ? JSON.parse(t) : null; } catch (e) { d = t; }
-        if (!r.ok) {
-          var msg = (d && d.error) || ('HTTP ' + r.status);
-          if (r.status === 401 && opt.auth) { logout(); msg = 'вход истёк, обновите страницу и войдите снова'; }
-          if (r.status === 401 && !opt.auth) msg = 'неверный пароль';
-          if (r.status === 413) msg = 'слишком много данных';
-          var e2 = new Error(msg); e2.status = r.status; e2.code = d && d.error; throw e2;
-        }
-        return d;
+    if (body !== undefined && !(body instanceof Blob) && typeof body !== 'string') body = JSON.stringify(body);
+    if (body !== undefined) h['Content-Type'] = opt.type || 'application/json';
+    return fetch(API + path, { method: opt.method || 'GET', headers: h, cache: 'no-store', body: body, keepalive: !!opt.keepalive })
+      .then(function (r) {
+        return r.text().then(function (t) {
+          var d = null; try { d = t ? JSON.parse(t) : null; } catch (e) { d = t; }
+          if (!r.ok) {
+            var msg = (d && d.error) || ('ошибка ' + r.status);
+            if (r.status === 401 && opt.auth) { logout(); msg = 'вход истёк — войдите снова'; if (Store.onLogout) Store.onLogout(); }
+            var e2 = new Error(msg); e2.status = r.status; throw e2;
+          }
+          return d;
+        });
       });
-    });
   }
 
   function fromFile() {
@@ -53,7 +51,7 @@ window.Store = (function () {
   function normalize(d) {
     d = d || {};
     d.settings = d.settings || {};
-    d.hero = d.hero || {};
+    d.hero = d.hero || {}; d.hero.photos = arr(d.hero.photos);
     d.promo = d.promo || {}; d.promo.on = d.promo.on !== false; d.promo.items = arr(d.promo.items);
     d.groups = arr(d.groups);
     var gid = d.groups.map(function (g) { return g.id; });
@@ -74,8 +72,7 @@ window.Store = (function () {
   var cache = null;
   function load(force) {
     if (cache && !force) return Promise.resolve(cache);
-    return req('/menu').then(function (r) {
-      var d = r && r.data;
+    return req('/data').then(function (d) {
       if (d && d.settings) { ls(LS_DATA, d); return normalize(d); }
       return fromFile().then(normalize);
     }).catch(function () {
@@ -85,16 +82,45 @@ window.Store = (function () {
   }
   function save(d) {
     cache = normalize(d);
-    return req('/menu', { method: 'PUT', auth: true, body: JSON.stringify(cache) }).then(function () { ls(LS_DATA, cache); return true; });
+    return req('/data', { method: 'PUT', auth: true, body: JSON.stringify(cache) }).then(function () { ls(LS_DATA, cache); return true; });
   }
   function reset() { return fromFile().then(normalize).then(function (d) { return save(d).then(function () { return cache; }); }); }
+  function history() { return req('/data/hist', { auth: true }); }
+  function restore(id) { return req('/data/restore', { method: 'POST', auth: true, body: { id: id } }).then(function (r) { cache = normalize(r.data); ls(LS_DATA, cache); return cache; }); }
 
-  function createOrder(o) { return req('/order', { method: 'POST', body: o }).then(function (r) { return r || true; }).catch(function () { return false; }); }
-  function listOrders(limit) { return req('/orders?limit=' + (limit || 300), { auth: true }); }
-  function setStatus(id, status) { return req('/order?id=' + encodeURIComponent(id), { method: 'PATCH', auth: true, body: { status: status } }); }
-  function tgInfo() { return req('/tg', { auth: true }); }
+  /* заказы */
+  function createOrder(o) { return req('/order', { method: 'POST', body: o, keepalive: true }).then(function (r) { return r || true; }).catch(function () { return false; }); }
+  function orders(limit) { return req('/orders?limit=' + (limit || 1000), { auth: true }); }
+  function addOrder(o) { return req('/orders', { method: 'POST', auth: true, body: o }); }
+  function patchOrder(id, b) { return req('/orders/' + id, { method: 'PATCH', auth: true, body: b }); }
+  function delOrder(id) { return req('/orders/' + id, { method: 'DELETE', auth: true }); }
+
+  /* фото: сжимаем на телефоне до 1400px и загружаем на сервер */
+  function upload(file, max) {
+    max = max || 1400;
+    return new Promise(function (ok, bad) {
+      if (!file || !/^image\//.test(file.type)) return bad(new Error('выберите фото'));
+      var img = new Image(), u = URL.createObjectURL(file);
+      img.onload = function () {
+        var k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(u);
+        c.toBlob(function (b) {
+          if (!b) return bad(new Error('не удалось обработать фото'));
+          req('/img', { method: 'POST', auth: true, body: b, type: 'image/jpeg' }).then(function (r) { ok(r.url); }, bad);
+        }, 'image/jpeg', .85);
+      };
+      img.onerror = function () { URL.revokeObjectURL(u); bad(new Error('этот формат фото не открывается, попробуйте JPG')); };
+      img.src = u;
+    });
+  }
+
+  /* Telegram */
+  function tg() { return req('/tg', { auth: true }); }
   function tgLink() { return req('/tg/link', { method: 'POST', auth: true, body: {} }); }
-  function tgOff() { return req('/tg', { method: 'DELETE', auth: true }); }
+  function tgOff(chat) { return req('/tg', { method: 'DELETE', auth: true, body: { chat: chat } }); }
+  function tgTest() { return req('/tg/test', { method: 'POST', auth: true, body: {} }); }
 
   function login(pass) {
     return req('/login', { method: 'POST', body: { password: pass } }).then(function (d) {
@@ -105,9 +131,10 @@ window.Store = (function () {
   function changePassword(pw) { return req('/password', { method: 'POST', auth: true, body: { password: pw } }); }
 
   return {
-    load: load, save: save, reset: reset, fromFile: fromFile, normalize: normalize,
-    createOrder: createOrder, listOrders: listOrders, setStatus: setStatus, tgInfo: tgInfo, tgLink: tgLink, tgOff: tgOff,
+    load: load, save: save, reset: reset, fromFile: fromFile, normalize: normalize, history: history, restore: restore,
+    createOrder: createOrder, orders: orders, addOrder: addOrder, patchOrder: patchOrder, delOrder: delOrder, upload: upload,
+    tg: tg, tgLink: tgLink, tgOff: tgOff, tgTest: tgTest,
     login: login, logout: logout, authed: authed, changePassword: changePassword,
-    api: API, site: SITE
+    api: API
   };
 })();

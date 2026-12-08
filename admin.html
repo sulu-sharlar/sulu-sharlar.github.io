@@ -4,131 +4,483 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Админка — Sulu Sharlar</title>
+<meta name="theme-color" content="#1d1418">
+<title>Админка и CRM — Sulu Sharlar</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
-:root{--bg:#1d1418;--s1:#2a1d23;--s2:#35252d;--line:#4a3540;--text:#fbeef2;--muted:#c3a8b2;--acc:#e8899f;--ok:#3ad07f;--red:#ff6b6b;--wa:#25d366}
+:root{--bg:#1d1418;--s1:#2a1d23;--s2:#35252d;--s3:#41303a;--line:#4a3540;--text:#fbeef2;--muted:#c3a8b2;--acc:#e8899f;--acc2:#f4b3c2;--ok:#3ad07f;--red:#ff6b6b;--wa:#25d366;--gold:#e7c27a;--blue:#7fb5ff
+ ;--st-new:#e8899f;--st-ok:#7fb5ff;--st-work:#e7c27a;--st-done:#3ad07f;--st-cancel:#8a7680}
+html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--text);font:400 15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
 button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}a{color:inherit}
-.wrap{max-width:920px;margin:0 auto;padding:0 14px}
 input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:11px;font-size:16px;padding:10px 12px}
+textarea{resize:vertical;min-height:44px}
 input:focus,select:focus,textarea:focus{outline:0;border-color:var(--acc)}
 .fld{display:grid;gap:5px;font-size:13px;color:var(--muted);margin-bottom:10px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.row>.fld{flex:1;min-width:130px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;padding:0 15px;border-radius:11px;background:var(--acc);color:#2a1018;font-weight:700}
-.btn.s{background:var(--s2);color:var(--text)}.btn.r{background:transparent;color:var(--red);border:1px solid var(--line)}.btn.g{background:var(--ok);color:#06210f}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;padding:0 15px;border-radius:11px;background:var(--acc);color:#2a1018;font-weight:700;white-space:nowrap;text-decoration:none}
+.btn:disabled{opacity:.5}
+.btn.s{background:var(--s2);color:var(--text)}.btn.r{background:transparent;color:var(--red);border:1px solid var(--line)}.btn.g{background:var(--ok);color:#06210f}.btn.w{background:var(--wa);color:#fff}
+.btn.sm{height:34px;padding:0 11px;font-size:13.5px;border-radius:9px}
 .muted{color:var(--muted);font-size:13px}
 .gate{max-width:380px;margin:12vh auto;padding:0 18px;text-align:center}
 .gate h1{font-size:24px;margin:10px 0 6px}.gate p{color:var(--muted);margin-bottom:18px}
-.bar{position:sticky;top:0;z-index:5;background:var(--s1);border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;align-items:center;gap:10px;height:58px}.bar b{flex:1;font-size:17px}
-.tabs{display:flex;gap:6px;overflow:auto;padding:12px 0}
-.tab{height:38px;padding:0 14px;border-radius:99px;background:var(--s1);border:1px solid var(--line);white-space:nowrap;font-weight:600}
-.tab.on{background:var(--acc);color:#2a1018;border-color:var(--acc)}
+/* каркас */
+.bar{position:sticky;top:0;z-index:20;background:var(--s1);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;align-items:center;gap:10px;height:58px;padding:0 16px}
+.bar .brand{flex:1;font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px}.bar .brand small{color:var(--muted);font-weight:500;font-size:13px}
+.layout{display:block}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;scrollbar-width:none;position:sticky;top:58px;z-index:15;background:var(--bg)}
+.nav::-webkit-scrollbar{display:none}
+.nav button{height:40px;padding:0 14px;border-radius:99px;background:var(--s1);border:1px solid var(--line);white-space:nowrap;font-weight:600;display:flex;align-items:center;gap:6px}
+.nav button.on{background:var(--acc);color:#2a1018;border-color:var(--acc)}
+.nav .cnt{background:var(--red);color:#fff;border-radius:99px;font-size:11.5px;min-width:20px;height:20px;padding:0 6px;display:grid;place-items:center;font-weight:800}
+.nav button.on .cnt{background:#2a1018;color:var(--acc)}
+main{padding:4px 14px 120px;max-width:1500px}
+h2.t{font-size:22px;margin:6px 0 4px}
 .card{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
 .card h3{font-size:16px;margin-bottom:10px}
-.it{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start}
-.sw{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);white-space:nowrap}
-.sw input{width:20px;height:20px}
-.ord{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
-.ord.new{border-color:var(--acc)}
-.ord .oh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
-.ord time{color:var(--muted);font-size:13px;width:100%}
-.ord ul{list-style:none;display:grid;gap:4px;font-size:14px}.ord li span{color:var(--muted)}
-.bdg{background:var(--s2);border-radius:99px;padding:3px 10px;font-size:12px}
-.save{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:18px 0}
-.save .btn{width:100%;height:50px;font-size:16px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,100px);background:var(--text);color:var(--bg);padding:12px 18px;border-radius:99px;font-weight:700;transition:transform .3s;z-index:9}
+.sw{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);white-space:nowrap;cursor:pointer}
+.sw input{width:20px;height:20px;accent-color:var(--acc)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,120px);background:var(--text);color:var(--bg);padding:12px 18px;border-radius:99px;font-weight:700;transition:transform .3s;z-index:90;max-width:92vw;text-align:center}
 .toast.on{transform:translate(-50%,0)}
 .warn{background:#4a2a1a;border:1px solid #8a5a2a;color:#ffd9b0;border-radius:14px;padding:12px 14px;margin:12px 0;font-size:14px}
-.dot{display:inline-block;width:18px;height:18px;border-radius:50%;border:1px solid var(--line);vertical-align:middle;margin-right:2px}
+.info{background:#1e2a3a;border:1px solid #33506e;color:#cfe3ff;border-radius:14px;padding:12px 14px;margin:0 0 12px;font-size:14px}
+.dot{display:inline-block;width:16px;height:16px;border-radius:50%;border:1px solid var(--line);vertical-align:middle;margin-right:2px}
+.savebar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:linear-gradient(transparent,var(--bg) 35%);padding:22px 14px 14px;display:flex;justify-content:center;pointer-events:none}
+.savebar>div{pointer-events:auto;display:flex;gap:10px;align-items:center;background:var(--s2);border:1px solid var(--acc);border-radius:16px;padding:10px 10px 10px 16px;box-shadow:0 18px 40px -14px #000;width:min(560px,100%)}
+.savebar span{flex:1;font-weight:600;font-size:14px}
+/* CRM */
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:6px 0 12px}
+.kpi{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left}
+.kpi b{display:block;font-size:24px;line-height:1.15}.kpi span{color:var(--muted);font-size:12.5px}
+.kpi.hot{border-color:var(--acc)}.kpi.hot b{color:var(--acc2)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.tools .search{flex:1;min-width:200px;position:relative}
+.tools .search input{padding-left:36px;height:42px}.tools .search:before{content:"🔍";position:absolute;left:11px;top:10px;font-size:15px;opacity:.7}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{height:34px;padding:0 12px;border-radius:99px;background:var(--s1);border:1px solid var(--line);white-space:nowrap;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px}
+.chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.chip i{font-style:normal;opacity:.65;font-size:12px}
+.seg{display:inline-flex;background:var(--s1);border:1px solid var(--line);border-radius:11px;padding:3px}
+.seg button{height:34px;padding:0 12px;border-radius:8px;font-weight:600;font-size:13.5px;color:var(--muted)}
+.seg button.on{background:var(--s3);color:var(--text)}
+.crm{display:grid;gap:14px}
+.list{display:grid;gap:8px;align-content:start}
+.grp{font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin:10px 2px 0}
+.grp.hot{color:var(--acc2)}
+.o{position:relative;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:11px 13px 11px 17px;cursor:pointer;text-align:left;width:100%;display:grid;gap:3px;overflow:hidden}
+.o:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--stc,var(--line))}
+.o.sel{border-color:var(--acc);background:var(--s2)}
+.o .l1{display:flex;gap:8px;align-items:center}.o .l1 b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15.5px}
+.o .l2{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.o .l2 strong{color:var(--text);font-weight:700}
+.o .l3{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.o .newdot{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(232,137,159,.2)}
+.bdg{border-radius:99px;padding:2px 9px;font-size:12px;font-weight:700;white-space:nowrap;background:color-mix(in srgb,var(--stc) 22%,transparent);color:var(--stc)}
+.src{border-radius:6px;padding:1px 7px;font-size:11.5px;background:var(--s3);color:var(--muted)}
+.when-today{color:var(--acc2)!important;font-weight:800}
+.det{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:16px}
+.det .hd{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.det .hd h3{font-size:20px;flex:1}
+.det .hd .muted{display:block;margin-top:2px}
+.stp{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.stp button{height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:13.5px}
+.stp button.on{background:var(--stc);border-color:var(--stc);color:#1d1418}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;font-size:14.5px;margin-bottom:14px}
+.kv dt{color:var(--muted)}.kv dd{font-weight:600;word-break:break-word}
+.its{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:6px}
+.its td{padding:7px 0;border-bottom:1px dashed var(--line)}.its td:last-child{text-align:right;white-space:nowrap}
+.its tfoot td{border:0;font-weight:800;font-size:15.5px;padding-top:9px}
+.fin{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0 14px}
+.fin .fld{margin:0}.fin .left{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-weight:800;font-size:16px;height:44px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tpl{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.log{list-style:none;display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.log b{color:var(--text);font-weight:600}
+.sec{font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:800;margin:4px 0 8px}
+.empty{padding:36px 16px;text-align:center;color:var(--muted)}
+.empty .big{font-size:44px;margin-bottom:8px}
+.back{display:none}
+/* модальные окна */
+.ov{position:fixed;inset:0;background:rgba(10,5,8,.6);z-index:50;display:none}
+.ov.on{display:block}
+.modal{position:fixed;z-index:51;left:50%;top:50%;transform:translate(-50%,-50%);width:min(680px,96vw);max-height:92vh;overflow:auto;background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:18px;display:none}
+.modal.on{display:block}
+.modal h3{font-size:19px;margin-bottom:12px;display:flex;align-items:center;gap:10px}.modal h3 span{flex:1}
+.lines{display:grid;gap:8px;margin-bottom:10px}
+.ln{display:grid;grid-template-columns:1fr 110px 70px 34px;gap:6px;align-items:center}
+.ln input{padding:8px 10px}
+/* таблица клиентов */
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;color:var(--muted);font-weight:600;font-size:12.5px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:var(--s2)}
+.tblw{overflow-x:auto;background:var(--s1);border:1px solid var(--line);border-radius:16px}
+/* статистика */
+.bars{display:flex;align-items:flex-end;gap:3px;height:140px;padding-top:8px}
+.bars div{flex:1;background:var(--acc);border-radius:4px 4px 0 0;min-height:2px;position:relative;opacity:.85}
+.bars div:hover{opacity:1}
+.bars div[data-n]:hover:after{content:attr(data-n);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);font-size:11.5px;font-weight:700;padding:2px 6px;border-radius:6px;white-space:nowrap;margin-bottom:4px}
+.top li{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}.top li span:first-child{flex:1}
+.top{list-style:none}
+/* каталог */
+.cat-grid{display:grid;gap:12px}
+.ic{display:grid;grid-template-columns:150px 1fr;gap:14px}
+.ph{width:150px;height:150px;border-radius:14px;overflow:hidden;background:var(--s2);display:grid;place-items:center;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.ph .tag{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.6);color:#fff;font-size:10.5px;border-radius:6px;padding:1px 6px;z-index:1}
+.phb{display:grid;gap:6px;margin-top:8px}
+.ic.off{opacity:.55}
+.grow{display:grid;grid-template-columns:52px 1fr 34px;gap:6px;align-items:center;margin-bottom:6px}
+.hph{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hph .ph{width:100%;height:170px}
+@media(max-width:560px){
+ .ic{grid-template-columns:1fr}.ph{width:100%;height:190px}
+ .kpis>:last-child:nth-child(odd){grid-column:1/-1}
+ .kv{grid-template-columns:96px 1fr}
+ .fin{grid-template-columns:1fr 1fr}.fin .lw{grid-column:1/-1}
+ .ln{grid-template-columns:1fr 90px 56px 34px}
+}
+/* компьютер */
+@media(min-width:900px){
+ .layout{display:grid;grid-template-columns:220px 1fr}
+ .nav{flex-direction:column;top:58px;height:calc(100vh - 58px);padding:16px 12px;border-right:1px solid var(--line);overflow:auto}
+ .nav button{border-radius:12px;height:44px;width:100%;justify-content:flex-start;background:transparent;border-color:transparent}
+ .nav button:hover{background:var(--s1)}
+ .nav button.on,.nav button.on:hover{background:var(--acc);border-color:var(--acc)}
+ .nav button .cnt{margin-left:auto}
+ main{padding:14px 26px 120px}
+ .kpis{grid-template-columns:repeat(5,1fr)}
+ .crm{grid-template-columns:minmax(330px,420px) 1fr;align-items:start}
+ .det{position:sticky;top:72px;max-height:calc(100vh - 86px);overflow:auto}
+ .cat-grid{grid-template-columns:repeat(auto-fill,minmax(460px,1fr))}
+ .cols2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+ .savebar{left:220px}
+}
+@media(max-width:899px){
+ .det.open{position:fixed;inset:0;z-index:40;border-radius:0;overflow:auto;padding-top:10px;border:0}
+ .det:not(.open){display:none}
+ .back{display:inline-flex}
+}
 </style>
 </head>
 <body>
 <div class="gate" id="gate">
  <div style="font-size:56px">🎈</div>
  <h1>Админка Sulu Sharlar</h1>
- <p>Заказы, каталог, цены и акции сайта</p>
+ <p>Заказы (CRM), каталог, цены, акции и тексты сайта</p>
  <label class="fld" style="text-align:left">Пароль<input id="pass" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false"></label>
  <button class="btn" id="loginBtn" style="width:100%">Войти</button>
  <p class="muted" id="gateMsg" style="margin-top:12px"></p>
 </div>
 
 <div id="app" hidden>
- <div class="bar"><div class="wrap"><b>🎈 Sulu Sharlar</b><a class="btn s" href="index.html" target="_blank" rel="noopener">Сайт ↗</a><button class="btn s" id="outBtn">Выйти</button></div></div>
- <div class="wrap">
-  <div class="tabs" id="tabs"></div>
-  <div id="view"></div>
+ <div class="bar"><div class="in"><div class="brand">🎈 Sulu Sharlar <small>админка и CRM</small></div><a class="btn s sm" href="./" target="_blank" rel="noopener">Сайт ↗</a></div></div>
+ <div class="layout">
+  <nav class="nav" id="nav"></nav>
+  <main id="view"></main>
  </div>
 </div>
+<div class="savebar" id="savebar" hidden><div><span>Есть несохранённые изменения</span><button class="btn s sm" data-act="undo">Отменить</button><button class="btn" data-act="save">💾 Сохранить</button></div></div>
+<div class="ov" id="ov"></div>
+<div class="modal" id="modal"></div>
 <div class="toast" id="toast"></div>
+<input type="file" id="file" accept="image/*" hidden>
 
+<script src="js/pics.js"></script>
 <script src="js/store.js"></script>
 <script>
 (function(){
 'use strict';
-var D=null,tab='orders',orders=[];
+var D=null, saved='', tab='orders', O=[], loaded=false, sel=null, q='', fst='active', view='list', lastMax=0, statsP='month';
+var ST=[['new','🆕 Новый','Новые'],['ok','✅ Подтверждён','Подтверждены'],['work','🎈 Готовится','Готовятся'],['done','💗 Выполнен','Выполнены'],['cancel','✖️ Отменён','Отменены']];
+var STN={};ST.forEach(function(s){STN[s[0]]=s[1];});
+var SOURCES=['Сайт','WhatsApp','Instagram','Звонок','2ГИС','Постоянный клиент','Другое'];
+var NAV=[['orders','📥','Заказы'],['clients','👥','Клиенты'],['stats','📊','Статистика'],['items','🎈','Каталог'],['promo','🔥','Акции'],['home','🏠','Главная и контакты'],['faq','❓','Вопросы и отзывы'],['set','⚙️','Настройки']];
+var PICS=window.SS_PICS||{items:{},promo:[],hero:[]};
+
 function $(s){return document.querySelector(s);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on');},2400);}
-var TABS=[['orders','📥 Заказы'],['items','🎈 Каталог'],['promo','🔥 Акции'],['info','📝 Контакты и тексты'],['faq','❓ Вопросы'],['set','⚙️ Настройки']];
+function money(n){return (Math.round(+n)||0).toLocaleString('ru-RU').replace(/[\s,]/g,' ')+' ₸';}
+function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on');},2600);}
+function lsg(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
+function lss(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function ph7(p){var d=String(p||'').replace(/\D/g,'');if(d.length===11&&d[0]==='8')d='7'+d.slice(1);if(d.length===10)d='7'+d;return d;}
+function ymd(dt){var d=new Date(dt);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10);}
+function today(){return ymd(Date.now());}
+function addDays(s,n){var d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return ymd(d);}
+function fdate(s,long){if(!s)return '';var d=new Date(s+'T12:00:00');return d.toLocaleDateString('ru-RU',long?{weekday:'long',day:'numeric',month:'long'}:{weekday:'short',day:'numeric',month:'short'});}
+function rel(s){if(!s)return '';var t=today();if(s===t)return 'сегодня';if(s===addDays(t,1))return 'завтра';if(s===addDays(t,-1))return 'вчера';return '';}
+function fts(ts){return new Date(ts).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});}
+function sum(o){return o.final||o.total||0;}
+function stc(s){return 'var(--st-'+s+')';}
+function itemsTxt(o){return (o.items||[]).map(function(x){return x.name+(x.qty>1?' ×'+x.qty:'');}).join(', ');}
+function dirty(){return D&&JSON.stringify(D)!==saved;}
+function markSaved(){saved=JSON.stringify(D);upd();}
+function upd(){$('#savebar').hidden=!dirty();}
 
-function gate(){ $('#gate').hidden=false;$('#app').hidden=true; }
-function start(){ $('#gate').hidden=true;$('#app').hidden=false;
- Store.load(true).then(function(d){D=d;paint();}); }
+/* ---------- вход ---------- */
+function gate(){$('#gate').hidden=false;$('#app').hidden=true;$('#savebar').hidden=true;}
+function start(){$('#gate').hidden=true;$('#app').hidden=false;
+ Store.load(true).then(function(d){D=d;markSaved();paint();});
+ loadOrders(true);clearInterval(start.t);start.t=setInterval(function(){if(!document.hidden)loadOrders();},30000);}
+Store.onLogout=function(){clearInterval(start.t);gate();$('#gateMsg').textContent='Вход истёк — введите пароль ещё раз.';};
 $('#loginBtn').onclick=function(){var p=$('#pass').value.trim();if(!p)return;$('#gateMsg').textContent='Проверяю…';
- Store.login(p).then(start).catch(function(e){$('#gateMsg').textContent=e.code==='unknown site'||e.status===404?'Сервер для этого сайта ещё не подключён. Попросите разработчика добавить сайт «sulusharlar» в sites-api.':'Ошибка: '+e.message;});};
+ Store.login(p).then(function(){$('#pass').value='';$('#gateMsg').textContent='';start();}).catch(function(e){$('#gateMsg').textContent=e.message==='Failed to fetch'?'Нет связи с сервером. Проверьте интернет.':'Ошибка: '+e.message;});};
 $('#pass').onkeydown=function(e){if(e.key==='Enter')$('#loginBtn').click();};
-$('#outBtn').onclick=function(){Store.logout();gate();};
+window.addEventListener('beforeunload',function(e){if(dirty()){e.preventDefault();e.returnValue='';}});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&Store.authed()&&loaded)loadOrders();});
 
-function paint(){ $('#tabs').innerHTML=TABS.map(function(t){return '<button class="tab'+(tab===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>';}).join('');
- var v=$('#view');
- if(tab==='orders'){v.innerHTML='<p class="muted">Загружаю заказы…</p>';Store.listOrders(300).then(function(l){orders=l||[];v.innerHTML=orders.length?orders.map(ordHtml).join(''):'<div class="card">Заказов с сайта пока нет. Все заказы также приходят вам в WhatsApp.</div>';}).catch(function(e){v.innerHTML='<div class="warn">Не удалось загрузить заказы: '+esc(e.message)+'</div>';});return;}
- if(tab==='items')v.innerHTML=D.items.map(itemHtml).join('')+'<button class="btn s" data-act="addItem" style="width:100%;margin-bottom:8px">+ Добавить набор</button>'+saveBtn();
- if(tab==='promo')v.innerHTML='<div class="card"><label class="sw"><input type="checkbox" data-k="promo.on" '+(D.promo.on?'checked':'')+'> Показывать блок «Акции»</label></div>'+D.promo.items.map(promoHtml).join('')+'<button class="btn s" data-act="addPromo" style="width:100%;margin-bottom:8px">+ Добавить акцию</button>'+saveBtn();
- if(tab==='info'){var s=D.settings;v.innerHTML='<div class="card"><h3>Контакты</h3>'+fld('WhatsApp (только цифры, 7…)','settings.wa',s.wa)+fld('Телефон для показа','settings.phone',s.phone)+fld('Адрес','settings.address',s.address)+fld('Режим работы','settings.hours',s.hours)+fld('Instagram (без @)','settings.instagram',s.instagram)+fld('Instagram оформления','settings.decor',s.decor)+fld('Ссылка 2ГИС','settings.gis',s.gis)+area('Текст про доставку','settings.delivery',s.delivery)+'</div>'+
-  '<div class="card"><h3>Главный экран</h3>'+fld('Заголовок (2 последних слова выделяются)','hero.title',D.hero.title)+area('Подзаголовок','hero.sub',D.hero.sub)+'</div>'+
-  '<div class="card"><h3>Обучение</h3><label class="sw" style="margin-bottom:10px"><input type="checkbox" data-k="course.on" '+(D.course.on?'checked':'')+'> Показывать блок</label>'+fld('Название','course.title',D.course.title)+area('Описание','course.text',D.course.text)+'</div>'+saveBtn();}
- if(tab==='faq')v.innerHTML=D.faq.map(function(f,i){return '<div class="card">'+fld('Вопрос','faq.'+i+'.q',f.q)+area('Ответ','faq.'+i+'.a',f.a)+'<button class="btn r" data-act="delFaq" data-i="'+i+'">Удалить</button></div>';}).join('')+'<button class="btn s" data-act="addFaq" style="width:100%;margin-bottom:8px">+ Добавить вопрос</button>'+
-  '<h3 style="margin:20px 0 10px">Отзывы на сайте</h3><p class="muted" style="margin-bottom:10px">Добавляйте только настоящие отзывы клиентов.</p>'+D.reviews.map(function(r,i){return '<div class="card">'+fld('Имя','reviews.'+i+'.name',r.name)+area('Текст','reviews.'+i+'.text',r.text)+'<button class="btn r" data-act="delRev" data-i="'+i+'">Удалить</button></div>';}).join('')+'<button class="btn s" data-act="addRev" style="width:100%;margin-bottom:8px">+ Добавить отзыв</button>'+saveBtn();
- if(tab==='set'){v.innerHTML='<div class="card"><h3>🔔 Уведомления в Telegram</h3><p class="muted" id="tgSt">Проверяю…</p></div><div class="card"><h3>Пароль</h3><div class="row"><label class="fld">Новый пароль<input id="p1" type="password" autocomplete="new-password"></label><button class="btn" data-act="pass">Сменить</button></div></div><div class="card"><h3>Сброс</h3><p class="muted" style="margin-bottom:10px">Вернуть каталог и тексты к исходным.</p><button class="btn r" data-act="reset">Сбросить</button></div>';paintTg();}
-}
-function saveBtn(){return '<div class="save"><button class="btn" data-act="save">💾 Сохранить изменения</button></div>';}
-function fld(l,k,v){return '<label class="fld">'+esc(l)+'<input data-k="'+k+'" value="'+esc(v)+'"></label>';}
-function area(l,k,v){return '<label class="fld">'+esc(l)+'<textarea rows="3" data-k="'+k+'">'+esc(v)+'</textarea></label>';}
+/* ---------- звук нового заказа ---------- */
+function beep(){if(lsg('ss_mute'))return;try{var A=window.AudioContext||window.webkitAudioContext,c=new A();[0,.18].forEach(function(t,i){var o=c.createOscillator(),g=c.createGain();o.frequency.value=i?1046:784;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.0001,c.currentTime+t);g.gain.exponentialRampToValueAtTime(.25,c.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+t+.35);o.start(c.currentTime+t);o.stop(c.currentTime+t+.4);});}catch(e){}}
+
+/* ---------- заказы ---------- */
+function loadOrders(first){return Store.orders(1000).then(function(l){
+ var max=l.reduce(function(m,o){return Math.max(m,o.id);},0),fresh=l.filter(function(o){return o.id>lastMax&&o.status==='new';});
+ if(!first&&lastMax&&fresh.length){beep();toast('🎈 Новый заказ: '+fresh[0].name);}
+ lastMax=Math.max(lastMax,max);O=l;loaded=true;
+ var n=O.filter(function(o){return o.status==='new';}).length;document.title=(n?'('+n+') ':'')+'Админка и CRM — Sulu Sharlar';
+ paintNav();
+ if(tab==='orders'||tab==='clients'||tab==='stats'){var a=document.activeElement;if(!(a&&a.closest&&a.closest('#view')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))paint();}
+}).catch(function(e){if(first){O=[];loaded=true;if(tab==='orders')$('#view').innerHTML='<div class="warn">Не удалось загрузить заказы: '+esc(e.message)+'</div>';}});}
+function counts(){var c={all:O.length,active:0};ST.forEach(function(s){c[s[0]]=0;});O.forEach(function(o){c[o.status]=(c[o.status]||0)+1;if(o.status!=='done'&&o.status!=='cancel')c.active++;});return c;}
+function match(o){if(fst==='active'&&(o.status==='done'||o.status==='cancel'))return false;if(fst!=='active'&&fst!=='all'&&o.status!==fst)return false;
+ if(!q)return true;var s=q.toLowerCase(),d=s.replace(/\D/g,'');
+ return String(o.id)===s.replace('№','')||(o.name||'').toLowerCase().indexOf(s)>=0||(d.length>=4&&ph7(o.phone).indexOf(d.replace(/^8/,'7'))>=0)||itemsTxt(o).toLowerCase().indexOf(s)>=0||(o.addr||'').toLowerCase().indexOf(s)>=0;}
+function oRow(o){var r=rel(o.date);return '<button class="o'+(sel===o.id?' sel':'')+'" style="--stc:'+stc(o.status)+'" data-o="'+o.id+'">'+
+ '<div class="l1">'+(o.status==='new'?'<span class="newdot"></span>':'')+'<b>№'+o.id+' · '+esc(o.name||'Без имени')+'</b><span class="bdg" style="--stc:'+stc(o.status)+'">'+STN[o.status]+'</span></div>'+
+ '<div class="l2"><span class="'+(r==='сегодня'?'when-today':'')+'">📅 '+(o.date?esc(fdate(o.date))+(r?' ('+r+')':'')+(o.time?', '+esc(o.time):''):'без даты')+'</span><strong>'+money(sum(o))+'</strong>'+(o.paid?'<span>предоплата '+money(o.paid)+'</span>':'')+'<span class="src">'+esc(o.source||'')+'</span></div>'+
+ '<div class="l3">'+esc(itemsTxt(o)||o.comment||'')+'</div></button>';}
+function pOrders(v){var c=counts(),t=today(),tm=addDays(t,1),mon=t.slice(0,7);
+ var act=function(o){return o.status!=='cancel';};
+ var nT=O.filter(function(o){return o.date===t&&act(o)&&o.status!=='done';}).length,nM=O.filter(function(o){return o.date===tm&&act(o);}).length;
+ var rev=O.filter(function(o){return o.status==='done'&&ymd(o.created_at).slice(0,7)===mon;}).reduce(function(s,o){return s+sum(o);},0);
+ var wait=O.filter(function(o){return o.status==='ok'||o.status==='work'||o.status==='new';}).reduce(function(s,o){return s+sum(o);},0);
+ var list=O.filter(match);
+ var h='<div class="kpis"><button class="kpi'+(c.new?' hot':'')+'" data-kpi="new"><b>'+c.new+'</b><span>новых заказов</span></button><button class="kpi'+(nT?' hot':'')+'" data-kpi="today"><b>'+nT+'</b><span>доставок сегодня</span></button><button class="kpi" data-kpi="tomorrow"><b>'+nM+'</b><span>на завтра</span></button><div class="kpi"><b>'+money(wait)+'</b><span>в работе (сумма)</span></div><div class="kpi"><b>'+money(rev)+'</b><span>выручка за месяц</span></div></div>'+
+ '<div class="tools"><div class="search"><input id="q" type="search" placeholder="Поиск: имя, телефон, №, набор, адрес" value="'+esc(q)+'"></div><div class="seg"><button data-view="list" class="'+(view==='list'?'on':'')+'">Лента</button><button data-view="days" class="'+(view==='days'?'on':'')+'">По датам</button></div><button class="btn" data-act="newOrder">+ Заказ</button><button class="btn s" data-act="csv" title="Скачать таблицу для Excel">⬇ Excel</button></div>'+
+ '<div class="chips">'+[['active','В работе',c.active],['all','Все',c.all]].concat(ST.map(function(s){return [s[0],s[2],c[s[0]]];})).map(function(x){return '<button class="chip'+(fst===x[0]?' on':'')+'" data-f="'+x[0]+'">'+x[1]+' <i>'+x[2]+'</i></button>';}).join('')+'</div>';
+ var L='';
+ if(!O.length)L='<div class="card empty"><div class="big">📭</div>Заказов пока нет.<br>Заказы с сайта появятся здесь сами, а заказы из WhatsApp, Instagram и по звонку добавляйте кнопкой «+ Заказ».</div>';
+ else if(!list.length)L='<div class="card empty">Ничего не найдено.</div>';
+ else if(view==='days'){var g={},keys=[];list.forEach(function(o){var k=o.date||'none';if(!g[k]){g[k]=[];keys.push(k);}g[k].push(o);});
+  var fut=keys.filter(function(k){return k!=='none'&&k>=t;}).sort(),past=keys.filter(function(k){return k!=='none'&&k<t;}).sort().reverse();
+  fut.concat(keys.indexOf('none')>=0?['none']:[],past).forEach(function(k){var r=k==='none'?'':rel(k);g[k].sort(function(a,b){return (a.time||'99').localeCompare(b.time||'99');});
+   L+='<div class="grp'+(k===t?' hot':'')+'">'+(k==='none'?'Без даты':(r?r+' · ':'')+esc(fdate(k,true))+(k<t?' · прошло':''))+' — '+g[k].length+'</div>'+g[k].map(oRow).join('');});}
+ else L=list.map(oRow).join('');
+ h+='<div class="crm"><div class="list" id="olist">'+L+'</div><div class="det'+(sel&&mobile()?' open':'')+'" id="det">'+detHtml()+'</div></div>';
+ v.innerHTML=h;
+ var qi=$('#q');qi.oninput=function(){q=qi.value.trim();var l=$('#olist');var keep=qi.selectionStart;paint();var n=$('#q');n.focus();try{n.setSelectionRange(keep,keep);}catch(e){}};}
+function mobile(){return window.matchMedia('(max-width:899px)').matches;}
+function getO(id){for(var i=0;i<O.length;i++)if(O[i].id===id)return O[i];return null;}
+function waLink(o,text){var p=ph7(o.phone);return p?'https://wa.me/'+p+(text?'?text='+encodeURIComponent(text):''):'#';}
+function tplText(o,k){var n=(o.name||'').split(' ')[0],its=(o.items||[]).map(function(x){return '• '+x.name+(x.qty>1?' × '+x.qty:'')+' — '+money(x.price*x.qty);}).join('\n'),dt=o.date?fdate(o.date,true)+(o.time?', '+o.time:''):'';
+ if(k==='confirm')return 'Здравствуйте'+(n?', '+n:'')+'! Это Sulu Sharlar 🎈\nВаш заказ №'+o.id+' принят:\n'+its+'\n\nСумма: '+money(sum(o))+(o.mode==='delivery'?' + доставка':'')+(dt?'\n📅 '+dt:'')+'\n'+(o.mode==='delivery'?'🚗 Доставка: '+(o.addr||''):'🏠 Самовывоз: '+(D?D.settings.address:''))+(o.inscription?'\n✍️ Надпись: '+o.inscription:'')+'\n\nВсё верно?';
+ if(k==='pay')return 'Здравствуйте'+(n?', '+n:'')+'! Чтобы закрепить за вами заказ №'+o.id+(dt?' на '+dt:'')+', нужна предоплата. Сумма заказа: '+money(sum(o))+'. Как вам удобнее оплатить?';
+ if(k==='way')return (n||'Здравствуйте')+', ваш заказ №'+o.id+' уже в пути 🚗🎈 Скоро будем!';
+ if(k==='ready')return (n||'Здравствуйте')+', ваш заказ №'+o.id+' готов 🎈 Можно забирать: '+(D?D.settings.address:'')+'.';
+ if(k==='thanks')return 'Спасибо за заказ'+(n?', '+n:'')+'! 💗 Надеемся, праздник удался. Будем очень благодарны за отзыв в 2ГИС:'+(D&&D.settings.gis?'\n'+D.settings.gis:'');
+ return '';}
+function detHtml(){var o=sel&&getO(sel);if(!o)return '<div class="empty"><div class="big">🎈</div>Выберите заказ слева, чтобы увидеть детали</div>';
+ var r=rel(o.date),left=Math.max(0,sum(o)-(o.paid||0)),its=o.items||[];
+ return '<div class="hd"><button class="btn s sm back" data-act="closeDet">← Назад</button><div style="flex:1"><h3>Заказ №'+o.id+'</h3><span class="muted">'+esc(o.source||'')+' · создан '+fts(o.created_at)+'</span></div><button class="btn s sm" data-act="edit">✏️ Изменить</button></div>'+
+ '<div class="stp">'+ST.map(function(s){return '<button class="'+(o.status===s[0]?'on':'')+'" style="--stc:'+stc(s[0])+'" data-st="'+s[0]+'">'+s[1]+'</button>';}).join('')+'</div>'+
+ '<dl class="kv"><dt>Клиент</dt><dd>'+esc(o.name||'—')+'</dd><dt>Телефон</dt><dd>'+(o.phone?'<a href="tel:+'+ph7(o.phone)+'">'+esc(o.phone)+'</a>':'—')+'</dd>'+
+ '<dt>Когда</dt><dd class="'+(r==='сегодня'?'when-today':'')+'">'+(o.date?esc(fdate(o.date,true))+(r?' ('+r+')':'')+(o.time?', '+esc(o.time):''):'дата не указана')+'</dd>'+
+ '<dt>Получение</dt><dd>'+(o.mode==='pickup'?'🏠 Самовывоз':'🚗 Доставка'+(o.addr?': '+esc(o.addr):''))+'</dd>'+
+ (o.inscription?'<dt>Надпись</dt><dd>✍️ '+esc(o.inscription)+'</dd>':'')+(o.comment?'<dt>Комментарий</dt><dd>'+esc(o.comment)+'</dd>':'')+'</dl>'+
+ '<div class="acts">'+(o.phone?'<a class="btn w sm" href="'+waLink(o)+'" target="_blank" rel="noopener">💬 WhatsApp</a><a class="btn s sm" href="tel:+'+ph7(o.phone)+'">📞 Позвонить</a>':'')+(o.mode!=='pickup'&&o.addr?'<a class="btn s sm" href="https://2gis.kz/astana/search/'+encodeURIComponent(o.addr)+'" target="_blank" rel="noopener">🗺 Адрес в 2ГИС</a>':'')+'<button class="btn s sm" data-act="copy">📋 Копировать</button></div>'+
+ '<div class="sec">Состав заказа</div><table class="its"><tbody>'+(its.length?its.map(function(x){return '<tr><td>'+esc(x.name)+(x.qty>1?' <span class="muted">× '+x.qty+'</span>':'')+'</td><td>'+(x.price?money(x.price*x.qty):'по запросу')+'</td></tr>';}).join(''):'<tr><td class="muted">не указан</td><td></td></tr>')+'</tbody><tfoot><tr><td>Итого'+(o.mode==='delivery'?' <span class="muted">+ доставка</span>':'')+'</td><td>'+money(o.total)+'</td></tr></tfoot></table>'+
+ '<div class="fin"><label class="fld">Итоговая сумма, ₸<input type="number" inputmode="numeric" data-fin="final" value="'+(o.final||'')+'" placeholder="'+(o.total||0)+'"></label><label class="fld">Предоплата, ₸<input type="number" inputmode="numeric" data-fin="paid" value="'+(o.paid||'')+'" placeholder="0"></label><label class="fld lw">Остаток к оплате<div class="left">'+money(left)+'</div></label></div>'+
+ '<label class="fld">Заметка (видите только вы)<textarea id="note" rows="3" placeholder="Например: шары розовые с золотом, звонить после 14:00, оплатила Kaspi">'+esc(o.note||'')+'</textarea></label>'+
+ (o.phone?'<div class="sec">Написать клиенту в WhatsApp</div><div class="tpl"><a class="btn s sm" target="_blank" rel="noopener" href="'+waLink(o,tplText(o,'confirm'))+'">✅ Подтвердить заказ</a><a class="btn s sm" target="_blank" rel="noopener" href="'+waLink(o,tplText(o,'pay'))+'">💳 Попросить предоплату</a>'+(o.mode==='pickup'?'<a class="btn s sm" target="_blank" rel="noopener" href="'+waLink(o,tplText(o,'ready'))+'">🎈 Заказ готов</a>':'<a class="btn s sm" target="_blank" rel="noopener" href="'+waLink(o,tplText(o,'way'))+'">🚗 Заказ в пути</a>')+'<a class="btn s sm" target="_blank" rel="noopener" href="'+waLink(o,tplText(o,'thanks'))+'">💗 Спасибо и отзыв</a></div>':'')+
+ '<div class="sec">История</div><ul class="log">'+(o.log||[]).slice().reverse().map(function(l){return '<li><b>'+esc(l.t)+'</b> · '+fts(l.ts)+'</li>';}).join('')+'</ul>'+
+ '<div style="margin-top:16px;text-align:right"><button class="btn r sm" data-act="delOrder">Удалить заказ</button></div>';}
+function patch(id,b,msg){return Store.patchOrder(id,b).then(function(n){for(var i=0;i<O.length;i++)if(O[i].id===id)O[i]=n;if(msg)toast(msg);paintNav();return n;}).catch(function(e){toast('Ошибка: '+e.message);throw e;});}
+function csv(){var cols=['№','Создан','Статус','Источник','Имя','Телефон','Дата праздника','Время','Получение','Адрес','Состав','Сумма по сайту','Итоговая сумма','Предоплата','Остаток','Надпись','Комментарий','Заметка'];
+ var rows=O.filter(match).map(function(o){return [o.id,fts(o.created_at),STN[o.status].replace(/^\S+\s/,''),o.source,o.name,o.phone,o.date,o.time,o.mode==='pickup'?'Самовывоз':'Доставка',o.addr,itemsTxt(o),o.total,sum(o),o.paid||0,Math.max(0,sum(o)-(o.paid||0)),o.inscription,o.comment,o.note];});
+ var t='﻿'+[cols].concat(rows).map(function(r){return r.map(function(v){v=String(v==null?'':v);return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(';');}).join('\r\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download='Заказы Sulu Sharlar '+today()+'.csv';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();},500);}
+
+/* форма заказа (новый / изменить) */
+var F=null;
+function orderForm(o){F=o?JSON.parse(JSON.stringify(o)):{id:0,name:'',phone:'',source:'WhatsApp',date:'',time:'',mode:'delivery',addr:'',inscription:'',comment:'',items:[],final:0,paid:0,note:'',status:'ok'};
+ if(!F.items.length)F.items.push({name:'',price:0,qty:1});paintForm();$('#ov').classList.add('on');$('#modal').classList.add('on');}
+function paintForm(){var o=F,opts=D.items.map(function(x,i){return '<option value="'+i+'">'+esc(x.name)+(x.price?' — '+money(x.price):'')+'</option>';}).join('')+D.promo.items.map(function(x,i){return '<option value="p'+i+'">🔥 '+esc(x.title)+' — '+money(x.price)+'</option>';}).join('');
+ var tot=o.items.reduce(function(s,x){return s+(+x.price||0)*(+x.qty||1);},0);
+ $('#modal').innerHTML='<h3><span>'+(o.id?'Изменить заказ №'+o.id:'Новый заказ')+'</span><button class="btn s sm" data-act="closeModal">✕</button></h3>'+
+ '<div class="row"><label class="fld">Имя клиента<input data-ff="name" value="'+esc(o.name)+'" placeholder="Айгерим"></label><label class="fld">Телефон<input data-ff="phone" type="tel" value="'+esc(o.phone)+'" placeholder="+7 7__ ___ __ __"></label></div>'+
+ '<div class="row"><label class="fld">Откуда заказ<select data-ff="source">'+SOURCES.map(function(s){return '<option'+(o.source===s?' selected':'')+'>'+s+'</option>';}).join('')+'</select></label>'+(o.id?'':'<label class="fld">Статус<select data-ff="status">'+ST.map(function(s){return '<option value="'+s[0]+'"'+(o.status===s[0]?' selected':'')+'>'+s[1]+'</option>';}).join('')+'</select></label>')+'</div>'+
+ '<div class="row"><label class="fld">Дата праздника<input type="date" data-ff="date" value="'+esc(o.date)+'"></label><label class="fld">Время<input type="time" data-ff="time" value="'+esc(o.time)+'"></label><label class="fld">Получение<select data-ff="mode"><option value="delivery"'+(o.mode!=='pickup'?' selected':'')+'>🚗 Доставка</option><option value="pickup"'+(o.mode==='pickup'?' selected':'')+'>🏠 Самовывоз</option></select></label></div>'+
+ (o.mode!=='pickup'?'<label class="fld">Адрес доставки<input data-ff="addr" value="'+esc(o.addr)+'" placeholder="Улица, дом, квартира / роддом"></label>':'')+
+ '<div class="sec" style="margin-top:6px">Состав заказа</div><div class="row" style="margin-bottom:8px"><label class="fld" style="margin:0">Добавить из каталога<select id="pick"><option value="">— выберите набор —</option>'+opts+'</select></label></div>'+
+ '<div class="lines">'+o.items.map(function(x,i){return '<div class="ln"><input data-li="'+i+'" data-lk="name" value="'+esc(x.name)+'" placeholder="Что заказали"><input type="number" inputmode="numeric" data-li="'+i+'" data-lk="price" value="'+(x.price||'')+'" placeholder="Цена"><input type="number" inputmode="numeric" data-li="'+i+'" data-lk="qty" value="'+(x.qty||1)+'" min="1"><button class="btn r sm" data-act="delLine" data-i="'+i+'">✕</button></div>';}).join('')+'</div>'+
+ '<button class="btn s sm" data-act="addLine" style="margin-bottom:12px">+ Своя позиция</button>'+
+ '<div class="row"><label class="fld">Сумма по позициям<input disabled value="'+money(tot)+'"></label><label class="fld">Итоговая сумма, ₸ (с доставкой/скидкой)<input type="number" inputmode="numeric" data-ff="final" value="'+(o.final||'')+'" placeholder="'+tot+'"></label><label class="fld">Предоплата, ₸<input type="number" inputmode="numeric" data-ff="paid" value="'+(o.paid||'')+'" placeholder="0"></label></div>'+
+ '<label class="fld">Надпись на шаре<input data-ff="inscription" value="'+esc(o.inscription)+'"></label>'+
+ '<label class="fld">Комментарий клиента<textarea data-ff="comment" rows="2">'+esc(o.comment)+'</textarea></label>'+
+ (o.id?'':'<label class="fld">Заметка (только для вас)<textarea data-ff="note" rows="2">'+esc(o.note)+'</textarea></label>')+
+ '<div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn s" data-act="closeModal">Отмена</button><button class="btn" data-act="saveOrder">'+(o.id?'💾 Сохранить':'✅ Добавить заказ')+'</button></div>';
+ var pk=$('#pick');pk.onchange=function(){var v=pk.value;if(v==='')return;var it=v[0]==='p'?D.promo.items[+v.slice(1)]:D.items[+v];var nm=it.name||it.title;
+  var empty=F.items.length===1&&!F.items[0].name;if(empty)F.items=[];F.items.push({name:nm,price:it.price||0,qty:1});paintForm();};}
+function closeModal(){$('#ov').classList.remove('on');$('#modal').classList.remove('on');F=null;}
+function saveOrder(btn){var o=F;o.items=o.items.filter(function(x){return String(x.name).trim();}).map(function(x){return {name:String(x.name).trim(),price:+x.price||0,qty:Math.max(1,+x.qty||1)};});
+ if(!o.name.trim()&&!o.phone.trim()){toast('Укажите имя или телефон');return;}
+ o.total=o.items.reduce(function(s,x){return s+x.price*x.qty;},0);btn.disabled=true;
+ var body={name:o.name,phone:o.phone,source:o.source,date:o.date,time:o.time,mode:o.mode,addr:o.mode==='pickup'?'':o.addr,inscription:o.inscription,comment:o.comment,items:o.items,total:o.total};
+ var pr=o.id?patch(o.id,{edit:body,final:+o.final||0,paid:+o.paid||0},'Заказ сохранён'):Store.addOrder(Object.assign(body,{final:+o.final||0,paid:+o.paid||0,note:o.note,status:o.status})).then(function(n){O.unshift(n);lastMax=Math.max(lastMax,n.id);sel=n.id;tab='orders';toast('Заказ №'+n.id+' добавлен');return n;});
+ pr.then(function(){closeModal();paintNav();paint();}).catch(function(e){toast('Ошибка: '+e.message);}).then(function(){btn.disabled=false;});}
+
+/* ---------- клиенты ---------- */
+function clients(){var m={};O.forEach(function(o){var k=ph7(o.phone)||('n:'+(o.name||'').toLowerCase());if(!m[k])m[k]={k:k,name:'',phone:o.phone,n:0,sum:0,last:0,src:o.source,ids:[]};var c=m[k];
+ c.n++;c.ids.push(o.id);if(o.status!=='cancel')c.sum+=o.status==='done'?sum(o):0;if(o.created_at>c.last){c.last=o.created_at;c.name=o.name||c.name;c.phone=o.phone||c.phone;}});
+ return Object.keys(m).map(function(k){return m[k];});}
+var cq='',csort='last';
+function pClients(v){var l=clients().filter(function(c){if(!cq)return true;var s=cq.toLowerCase(),d=s.replace(/\D/g,'');return (c.name||'').toLowerCase().indexOf(s)>=0||(d.length>=4&&ph7(c.phone).indexOf(d.replace(/^8/,'7'))>=0);});
+ l.sort(function(a,b){return csort==='sum'?b.sum-a.sum:csort==='n'?b.n-a.n:b.last-a.last;});
+ var rep=clients().filter(function(c){return c.n>1;}).length;
+ v.innerHTML='<h2 class="t">Клиенты</h2><p class="muted" style="margin-bottom:12px">Все, кто заказывал. Всего '+clients().length+', из них повторных: '+rep+'. Нажмите на клиента — откроются его заказы.</p>'+
+ '<div class="tools"><div class="search"><input id="cq" type="search" placeholder="Имя или телефон" value="'+esc(cq)+'"></div><div class="seg"><button data-cs="last" class="'+(csort==='last'?'on':'')+'">Недавние</button><button data-cs="sum" class="'+(csort==='sum'?'on':'')+'">По сумме</button><button data-cs="n" class="'+(csort==='n'?'on':'')+'">По заказам</button></div></div>'+
+ (l.length?'<div class="tblw"><table class="tbl"><thead><tr><th>Клиент</th><th>Телефон</th><th>Заказов</th><th>Выполнено на сумму</th><th>Последний заказ</th><th></th></tr></thead><tbody>'+l.map(function(c){return '<tr class="click" data-cl="'+esc(c.phone||c.name)+'"><td><b>'+esc(c.name||'Без имени')+'</b>'+(c.n>1?' <span class="src">постоянный</span>':'')+'</td><td>'+esc(c.phone||'—')+'</td><td>'+c.n+'</td><td>'+money(c.sum)+'</td><td>'+fts(c.last)+'</td><td>'+(ph7(c.phone)?'<a class="btn w sm" href="https://wa.me/'+ph7(c.phone)+'" target="_blank" rel="noopener">💬</a>':'')+'</td></tr>';}).join('')+'</tbody></table></div>':'<div class="card empty">Клиентов пока нет — они появятся с первыми заказами.</div>');
+ var ci=$('#cq');ci.oninput=function(){cq=ci.value.trim();var k=ci.selectionStart;pClients(v);var n=$('#cq');n.focus();try{n.setSelectionRange(k,k);}catch(e){}};}
+
+/* ---------- статистика ---------- */
+function pStats(v){var t=today(),from,to,lbl;
+ if(statsP==='month'){from=t.slice(0,7)+'-01';to=t;lbl='этот месяц';}
+ else if(statsP==='prev'){var d=new Date(t.slice(0,7)+'-01T12:00:00');d.setMonth(d.getMonth()-1);from=ymd(d);var e=new Date(t.slice(0,7)+'-01T12:00:00');e.setDate(0);to=ymd(e);lbl='прошлый месяц';}
+ else if(statsP==='30'){from=addDays(t,-29);to=t;lbl='30 дней';}else{from='2000-01-01';to=t;lbl='всё время';}
+ var L=O.filter(function(o){var c=ymd(o.created_at);return c>=from&&c<=to;}),done=L.filter(function(o){return o.status==='done';}),canc=L.filter(function(o){return o.status==='cancel';});
+ var rev=done.reduce(function(s,o){return s+sum(o);},0),avg=done.length?Math.round(rev/done.length):0,pend=L.filter(function(o){return ['new','ok','work'].indexOf(o.status)>=0;}).reduce(function(s,o){return s+sum(o);},0);
+ var days=[],start=statsP==='all'?addDays(t,-29):from,end=to;for(var k=start;k<=end&&days.length<62;k=addDays(k,1))days.push(k);
+ var per={};O.forEach(function(o){var c=ymd(o.created_at);per[c]=(per[c]||0)+1;});var mx=Math.max.apply(null,days.map(function(d){return per[d]||0;}).concat([1]));
+ var top={};L.filter(function(o){return o.status!=='cancel';}).forEach(function(o){(o.items||[]).forEach(function(x){top[x.name]=(top[x.name]||0)+(x.qty||1);});});
+ var topL=Object.keys(top).sort(function(a,b){return top[b]-top[a];}).slice(0,8);
+ var src={};L.forEach(function(o){src[o.source||'—']=(src[o.source||'—']||0)+1;});
+ v.innerHTML='<h2 class="t">Статистика</h2><div class="seg" style="margin:6px 0 12px">'+[['month','Этот месяц'],['prev','Прошлый'],['30','30 дней'],['all','Всё время']].map(function(x){return '<button data-sp="'+x[0]+'" class="'+(statsP===x[0]?'on':'')+'">'+x[1]+'</button>';}).join('')+'</div>'+
+ '<div class="kpis"><div class="kpi"><b>'+L.length+'</b><span>заказов за '+lbl+'</span></div><div class="kpi"><b>'+done.length+'</b><span>выполнено</span></div><div class="kpi"><b>'+money(rev)+'</b><span>выручка (выполненные)</span></div><div class="kpi"><b>'+money(avg)+'</b><span>средний чек</span></div><div class="kpi"><b>'+money(pend)+'</b><span>ещё в работе</span></div></div>'+
+ '<div class="cols2"><div class="card"><h3>Заказы по дням</h3><div class="bars">'+days.map(function(d){var n=per[d]||0;return '<div style="height:'+(n/mx*100)+'%" data-n="'+esc(fdate(d))+': '+n+'"></div>';}).join('')+'</div><p class="muted" style="margin-top:6px">'+esc(fdate(days[0]))+' — '+esc(fdate(days[days.length-1]))+(canc.length?' · отменено: '+canc.length:'')+'</p></div>'+
+ '<div class="card"><h3>Популярные наборы</h3>'+(topL.length?'<ul class="top">'+topL.map(function(n){return '<li><span>'+esc(n)+'</span><b>'+top[n]+' шт.</b></li>';}).join('')+'</ul>':'<p class="muted">Пока нет данных</p>')+'</div>'+
+ '<div class="card"><h3>Откуда приходят заказы</h3>'+(Object.keys(src).length?'<ul class="top">'+Object.keys(src).sort(function(a,b){return src[b]-src[a];}).map(function(n){return '<li><span>'+esc(n)+'</span><b>'+src[n]+'</b></li>';}).join('')+'</ul>':'<p class="muted">Пока нет данных</p>')+'</div></div>';}
+
+/* ---------- контент ---------- */
+function fld(l,k,v,ph){return '<label class="fld">'+esc(l)+'<input data-k="'+k+'" value="'+esc(v)+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+'></label>';}
+function area(l,k,v,r){return '<label class="fld">'+esc(l)+'<textarea rows="'+(r||3)+'" data-k="'+k+'">'+esc(v)+'</textarea></label>';}
+function pic(url,def,colors,tag){var u=url||def;return '<div class="ph">'+(u?'<img src="'+esc(u)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'<span style="font-size:40px">🎈</span>'+(u?'<span class="tag">'+(url?'своё фото':tag||'фото из Instagram')+'</span>':'')+'</div>';}
+var cgrp='all';
+function pItems(v){var vis=D.items.map(function(x,i){return [x,i];}).filter(function(a){return cgrp==='all'||a[0].grp===cgrp;});
+ v.innerHTML='<h2 class="t">Каталог</h2><p class="muted" style="margin-bottom:12px">Наборы, цены и фото на сайте. После изменений нажмите «Сохранить» внизу.</p>'+
+ '<div class="chips"><button class="chip'+(cgrp==='all'?' on':'')+'" data-cg="all">Все <i>'+D.items.length+'</i></button>'+D.groups.map(function(g){return '<button class="chip'+(cgrp===g.id?' on':'')+'" data-cg="'+esc(g.id)+'">'+esc((g.icon||'')+' '+g.name)+' <i>'+D.items.filter(function(x){return x.grp===g.id;}).length+'</i></button>';}).join('')+'<button class="chip" data-act="groups">✏️ Разделы</button></div>'+
+ '<div class="cat-grid">'+vis.map(function(a){return itemHtml(a[0],a[1]);}).join('')+'</div><button class="btn s" data-act="addItem" style="width:100%;margin:4px 0 8px">+ Добавить набор</button>';}
 function itemHtml(x,i){var opts=D.groups.map(function(g){return '<option value="'+esc(g.id)+'"'+(g.id===x.grp?' selected':'')+'>'+esc(g.name)+'</option>';}).join('');
- return '<div class="card"><div class="it"><div>'+fld('Название','items.'+i+'.name',x.name)+'</div><label class="sw"><input type="checkbox" data-k="items.'+i+'.on" '+(x.on?'checked':'')+'> На сайте</label></div>'+
- area('Описание','items.'+i+'.desc',x.desc)+'<div class="row"><label class="fld">Цена, ₸ (0 = по запросу)<input type="number" data-k="items.'+i+'.price" value="'+x.price+'"></label><label class="fld">Раздел<select data-k="items.'+i+'.grp">'+opts+'</select></label></div>'+
- '<div class="row"><label class="fld">Цвета шаров (через запятую) '+x.colors.map(function(c){return '<span class="dot" style="background:'+esc(c)+'"></span>';}).join('')+'<input data-k="items.'+i+'.colors" value="'+esc(x.colors.join(', '))+'"></label></div>'+
- fld('Ссылка на фото (необязательно, вместо рисунка)','items.'+i+'.img',x.img)+
- '<div class="row"><button class="btn s" data-act="up" data-i="'+i+'">↑</button><button class="btn s" data-act="down" data-i="'+i+'">↓</button><button class="btn r" data-act="delItem" data-i="'+i+'">Удалить</button></div></div>';}
-function promoHtml(x,i){return '<div class="card"><div class="row">'+'<label class="fld">Метка<input data-k="promo.items.'+i+'.tag" value="'+esc(x.tag)+'"></label><label class="fld">Цена, ₸<input type="number" data-k="promo.items.'+i+'.price" value="'+x.price+'"></label><label class="fld">Старая цена<input type="number" data-k="promo.items.'+i+'.old" value="'+(x.old||0)+'"></label></div>'+fld('Название','promo.items.'+i+'.title',x.title)+area('Описание','promo.items.'+i+'.text',x.text)+'<button class="btn r" data-act="delPromo" data-i="'+i+'">Удалить</button></div>';}
-function ordHtml(o){var d=new Date(o.created_at),ph=String(o.phone||'').replace(/\D/g,'');if(ph[0]==='8')ph='7'+ph.slice(1);
- return '<div class="ord'+(o.status==='new'?' new':'')+'"><div class="oh"><b>'+esc(o.name||'Без имени')+'</b><span class="bdg">'+(o.status==='done'?'✅ Выполнен':o.status==='work'?'🎈 В работе':'🆕 Новый')+'</span><time>№'+o.id+' · '+d.toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</time></div>'+
- '<ul><li><span>Телефон:</span> '+esc(o.phone||'—')+'</li><li><span>Заказ:</span> '+esc(o.service||'')+'</li>'+(o.comment?'<li><span>Детали:</span> '+esc(o.comment)+'</li>':'')+'</ul>'+
- '<div class="row" style="margin-top:10px">'+(ph?'<a class="btn" style="background:var(--wa);color:#fff" href="https://wa.me/'+ph+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'<button class="btn s" data-st="work" data-id="'+o.id+'">В работе</button><button class="btn s" data-st="done" data-id="'+o.id+'">Выполнен</button></div></div>';}
-function setK(k,v){var p=k.split('.'),o=D;for(var i=0;i<p.length-1;i++)o=o[p[i]];var last=p[p.length-1];
- if(last==='price'||last==='old')v=+v||0; if(last==='colors')v=String(v).split(',').map(function(s){return s.trim();}).filter(Boolean); o[last]=v;}
-document.addEventListener('input',function(e){var k=e.target.dataset.k;if(!k)return;setK(k,e.target.type==='checkbox'?e.target.checked:e.target.value);});
-document.addEventListener('change',function(e){var k=e.target.dataset.k;if(k&&e.target.type==='checkbox')setK(k,e.target.checked);});
-document.addEventListener('click',function(e){var t=e.target.closest('[data-tab],[data-act],[data-st]');if(!t)return;var i=+t.dataset.i;
- if(t.dataset.tab){tab=t.dataset.tab;paint();return;}
- if(t.dataset.st){Store.setStatus(t.dataset.id,t.dataset.st).then(function(){toast('Статус обновлён');paint();}).catch(function(x){toast('Ошибка: '+x.message);});return;}
- var a=t.dataset.act;
- if(a==='save'){t.disabled=true;Store.save(D).then(function(){toast('✅ Сохранено — сайт обновлён');}).catch(function(x){toast('Ошибка: '+x.message);}).then(function(){t.disabled=false;});return;}
- if(a==='addItem')D.items.push({id:'i'+Date.now().toString(36),grp:(D.groups[0]||{}).id,name:'Новый набор',desc:'',price:0,colors:['#f6c9d4','#ffffff','#d9b26b'],on:true,img:''});
- if(a==='delItem'&&confirm('Удалить «'+D.items[i].name+'»?'))D.items.splice(i,1);
+ return '<div class="card ic'+(x.on?'':' off')+'"><div>'+pic(x.img,PICS.items[x.id])+'<div class="phb"><button class="btn s sm" data-up="items.'+i+'.img">📷 Загрузить фото</button>'+(x.img?'<button class="btn r sm" data-act="clrImg" data-k="items.'+i+'.img">Убрать своё фото</button>':'')+'</div></div><div>'+
+ '<div class="row" style="align-items:center;margin-bottom:6px"><div style="flex:1">'+fld('Название','items.'+i+'.name',x.name)+'</div><label class="sw"><input type="checkbox" data-k="items.'+i+'.on" '+(x.on?'checked':'')+'> На сайте</label></div>'+
+ area('Описание','items.'+i+'.desc',x.desc,2)+'<div class="row"><label class="fld">Цена, ₸ (0 = по запросу)<input type="number" inputmode="numeric" data-k="items.'+i+'.price" value="'+x.price+'"></label><label class="fld">Раздел<select data-k="items.'+i+'.grp">'+opts+'</select></label></div>'+
+ '<label class="fld"><span>Цвета для рисунка, если нет фото '+x.colors.map(function(c){return '<span class="dot" style="background:'+esc(c)+'"></span>';}).join('')+'</span><input data-k="items.'+i+'.colors" value="'+esc(x.colors.join(', '))+'"></label>'+
+ '<div class="row"><button class="btn s sm" data-act="up" data-i="'+i+'" title="Выше">↑</button><button class="btn s sm" data-act="down" data-i="'+i+'" title="Ниже">↓</button><span style="flex:1"></span><button class="btn r sm" data-act="delItem" data-i="'+i+'">Удалить</button></div></div></div>';}
+function pGroups(){$('#modal').innerHTML='<h3><span>Разделы каталога</span><button class="btn s sm" data-act="closeModal">✕</button></h3><p class="muted" style="margin-bottom:10px">Значок (эмодзи) и название. Раздел с наборами удалить нельзя — сначала перенесите наборы.</p>'+
+ D.groups.map(function(g,i){return '<div class="grow"><input data-k="groups.'+i+'.icon" value="'+esc(g.icon||'')+'"><input data-k="groups.'+i+'.name" value="'+esc(g.name)+'"><button class="btn r sm" data-act="delGroup" data-i="'+i+'">✕</button></div>';}).join('')+
+ '<div class="row" style="margin-top:10px"><button class="btn s" data-act="addGroup">+ Раздел</button><span style="flex:1"></span><button class="btn" data-act="closeModal">Готово</button></div>';
+ $('#ov').classList.add('on');$('#modal').classList.add('on');}
+function pPromo(v){v.innerHTML='<h2 class="t">Акции</h2><div class="card"><label class="sw"><input type="checkbox" data-k="promo.on" '+(D.promo.on?'checked':'')+'> Показывать блок «Акции этого месяца» на сайте</label></div><div class="cat-grid">'+
+ D.promo.items.map(function(x,i){return '<div class="card ic"><div>'+pic(x.img,PICS.promo[i])+'<div class="phb"><button class="btn s sm" data-up="promo.items.'+i+'.img">📷 Загрузить фото</button>'+(x.img?'<button class="btn r sm" data-act="clrImg" data-k="promo.items.'+i+'.img">Убрать своё фото</button>':'')+'</div></div><div>'+
+  '<div class="row"><label class="fld">Метка<input data-k="promo.items.'+i+'.tag" value="'+esc(x.tag)+'"></label><label class="fld">Цена, ₸<input type="number" inputmode="numeric" data-k="promo.items.'+i+'.price" value="'+x.price+'"></label><label class="fld">Старая цена<input type="number" inputmode="numeric" data-k="promo.items.'+i+'.old" value="'+(x.old||0)+'"></label></div>'+
+  fld('Название','promo.items.'+i+'.title',x.title)+area('Описание','promo.items.'+i+'.text',x.text,2)+'<div class="row"><span style="flex:1"></span><button class="btn r sm" data-act="delPromo" data-i="'+i+'">Удалить</button></div></div></div>';}).join('')+
+ '</div><button class="btn s" data-act="addPromo" style="width:100%;margin:4px 0 8px">+ Добавить акцию</button>';}
+function pHome(v){var s=D.settings,h=D.hero;
+ v.innerHTML='<h2 class="t">Главная и контакты</h2><div class="cols2"><div><div class="card"><h3>Главный экран</h3>'+fld('Заголовок (2 последних слова выделяются красивым шрифтом)','hero.title',h.title)+area('Подзаголовок','hero.sub',h.sub)+
+ '<div class="sec">Фото справа (видно на компьютере)</div><div class="hph">'+[0,1].map(function(i){return '<div>'+pic(h.photos[i],PICS.hero[i])+'<div class="phb"><button class="btn s sm" data-up="hero.photos.'+i+'">📷 Загрузить фото</button>'+(h.photos[i]?'<button class="btn r sm" data-act="clrImg" data-k="hero.photos.'+i+'">Вернуть прежнее</button>':'')+'</div></div>';}).join('')+'</div></div>'+
+ '<div class="card"><h3>Обучение</h3><label class="sw" style="margin-bottom:10px"><input type="checkbox" data-k="course.on" '+(D.course.on?'checked':'')+'> Показывать блок</label>'+fld('Название','course.title',D.course.title)+area('Описание','course.text',D.course.text)+'</div></div>'+
+ '<div class="card"><h3>Контакты</h3>'+fld('WhatsApp для заказов (только цифры, с 7)','settings.wa',s.wa,'77770257400')+fld('Телефон для показа','settings.phone',s.phone)+fld('Адрес','settings.address',s.address)+fld('Режим работы','settings.hours',s.hours)+fld('Instagram (без @)','settings.instagram',s.instagram)+fld('Ссылка на 2ГИС','settings.gis',s.gis)+area('Текст про доставку','settings.delivery',s.delivery)+'</div></div>';}
+function pFaq(v){v.innerHTML='<h2 class="t">Вопросы и отзывы</h2><div class="cols2"><div><div class="sec">Частые вопросы</div>'+D.faq.map(function(f,i){return '<div class="card">'+fld('Вопрос','faq.'+i+'.q',f.q)+area('Ответ','faq.'+i+'.a',f.a)+'<div class="row"><span style="flex:1"></span><button class="btn r sm" data-act="delFaq" data-i="'+i+'">Удалить</button></div></div>';}).join('')+'<button class="btn s" data-act="addFaq" style="width:100%;margin-bottom:8px">+ Добавить вопрос</button></div>'+
+ '<div><div class="sec">Отзывы на сайте</div><p class="muted" style="margin-bottom:10px">Добавляйте только настоящие отзывы клиентов.</p>'+D.reviews.map(function(r,i){return '<div class="card">'+fld('Имя','reviews.'+i+'.name',r.name)+area('Текст','reviews.'+i+'.text',r.text)+'<div class="row"><span style="flex:1"></span><button class="btn r sm" data-act="delRev" data-i="'+i+'">Удалить</button></div></div>';}).join('')+'<button class="btn s" data-act="addRev" style="width:100%;margin-bottom:8px">+ Добавить отзыв</button></div></div>';}
+function pSet(v){v.innerHTML='<h2 class="t">Настройки</h2><div class="cols2"><div><div class="card"><h3>🔔 Уведомления о заказах</h3><p class="muted" id="tgSt">Проверяю Telegram…</p>'+
+ '<label class="sw" style="margin-top:12px"><input type="checkbox" id="snd" '+(lsg('ss_mute')?'':'checked')+'> Звук, когда приходит новый заказ (пока открыта админка)</label></div>'+
+ '<div class="card"><h3>🔑 Пароль</h3><p class="muted" style="margin-bottom:10px">После смены пароля на других телефонах нужно будет войти заново.</p><div class="row"><label class="fld">Новый пароль<input id="p1" type="password" autocomplete="new-password"></label><button class="btn" data-act="pass" style="margin-bottom:10px">Сменить</button></div></div>'+
+ '<div class="card"><h3>Выход</h3><button class="btn s" data-act="logout">Выйти из админки</button></div></div>'+
+ '<div><div class="card"><h3>🕘 Прошлые версии сайта</h3><p class="muted" style="margin-bottom:10px">Каждое сохранение запоминается. Если что-то случайно удалили — верните версию.</p><div id="hist" class="muted">Загружаю…</div></div>'+
+ '<div class="card"><h3>Сброс</h3><p class="muted" style="margin-bottom:10px">Вернуть каталог и тексты к исходным, как при запуске сайта. Заказы не трогаются.</p><button class="btn r" data-act="reset">Сбросить</button></div></div></div>';
+ $('#snd').onchange=function(){lss('ss_mute',!this.checked);if(this.checked)beep();};
+ Store.tg().then(function(r){var el=$('#tgSt');if(!r.enabled){el.innerHTML='Заказы приходят вам в WhatsApp и сюда, в раздел «Заказы». Уведомления в Telegram подключаются по запросу — напишите разработчику.';return;}
+  el.innerHTML=(r.chats.length?'Подключено: '+r.chats.map(function(c){return '<span class="src">'+esc(c.name||'Telegram')+' <a href="#" data-tgoff="'+esc(c.chat)+'">✕</a></span>';}).join(' '):'Пока не подключено.')+'<br>Новые заказы с сайта будут приходить в Telegram.<div class="row" style="margin-top:10px"><button class="btn g" id="tgOn">'+(r.chats.length?'Подключить ещё телефон':'Подключить Telegram')+'</button>'+(r.chats.length?'<button class="btn s" id="tgT">Проверить</button>':'')+'</div>';
+  $('#tgOn').onclick=function(){var w=window.open('about:blank','_blank');Store.tgLink().then(function(x){if(w)w.location.href=x.url;else location.href=x.url;}).catch(function(x){if(w)w.close();toast('Ошибка: '+x.message);});};
+  if($('#tgT'))$('#tgT').onclick=function(){Store.tgTest().then(function(){toast('Отправили проверку в Telegram');});};}).catch(function(){$('#tgSt').textContent='Telegram пока недоступен.';});
+ Store.history().then(function(l){$('#hist').innerHTML=l.length?l.slice(0,12).map(function(h){return '<div class="row" style="align-items:center;margin-bottom:6px"><span style="flex:1;color:var(--text)">'+fts(h.ts)+'</span><button class="btn s sm" data-restore="'+h.id+'">Вернуть</button></div>';}).join(''):'Пока нет сохранений.';}).catch(function(){$('#hist').textContent='Не удалось загрузить.';});}
+
+/* ---------- отрисовка ---------- */
+function paintNav(){var c=O.filter(function(o){return o.status==='new';}).length;
+ $('#nav').innerHTML=NAV.map(function(n){return '<button class="'+(tab===n[0]?'on':'')+'" data-tab="'+n[0]+'">'+n[1]+' '+n[2]+(n[0]==='orders'&&c?'<span class="cnt">'+c+'</span>':'')+'</button>';}).join('');}
+function paint(){paintNav();var v=$('#view');if(!D){v.innerHTML='<p class="muted" style="padding:20px">Загружаю…</p>';return;}
+ if(tab==='orders'){if(!loaded){v.innerHTML='<p class="muted" style="padding:20px">Загружаю заказы…</p>';return;}pOrders(v);}
+ else if(tab==='clients')pClients(v);else if(tab==='stats')pStats(v);else if(tab==='items')pItems(v);else if(tab==='promo')pPromo(v);else if(tab==='home')pHome(v);else if(tab==='faq')pFaq(v);else if(tab==='set')pSet(v);
+ upd();}
+function setK(k,v){var p=k.split('.'),o=D;for(var i=0;i<p.length-1;i++){if(o[p[i]]==null)o[p[i]]=/^\d+$/.test(p[i+1])?[]:{};o=o[p[i]];}var last=p[p.length-1];
+ if(last==='price'||last==='old')v=+v||0;if(last==='colors')v=String(v).split(',').map(function(s){return s.trim();}).filter(Boolean);o[last]=v;upd();}
+function getK(k){var p=k.split('.'),o=D;for(var i=0;i<p.length;i++){if(o==null)return undefined;o=o[p[i]];}return o;}
+
+document.addEventListener('input',function(e){var t=e.target,k=t.dataset.k;
+ if(k){setK(k,t.type==='checkbox'?t.checked:t.value);return;}
+ if(F&&t.dataset.ff){F[t.dataset.ff]=t.value;if(t.dataset.ff==='mode')paintForm();return;}
+ if(F&&t.dataset.li!==undefined){F.items[+t.dataset.li][t.dataset.lk]=t.value;}});
+document.addEventListener('change',function(e){var t=e.target;
+ if(t.dataset.k&&t.type==='checkbox'){setK(t.dataset.k,t.checked);if(tab==='items')paint();}
+ if(t.dataset.k&&t.tagName==='SELECT'&&tab==='items')paint();
+ if(F&&t.dataset.ff==='mode'){F.mode=t.value;paintForm();}
+ if(F&&t.dataset.li!==undefined&&t.dataset.lk!=='name')paintForm();
+ if(t.dataset.fin&&sel){var b={};b[t.dataset.fin]=+t.value||0;patch(sel,b,'Сохранено').then(function(){$('#det').innerHTML=detHtml();});}});
+document.addEventListener('focusout',function(e){if(e.target.id==='note'&&sel){var o=getO(sel),v=e.target.value;if(o&&(o.note||'')!==v)patch(sel,{note:v},'Заметка сохранена');}});
+var upKey=null;
+$('#file').onchange=function(){var f=this.files[0];this.value='';if(!f||!upKey)return;var k=upKey;toast('Загружаю фото…');
+ Store.upload(f).then(function(url){setK(k,url);paint();toast('Фото загружено — нажмите «Сохранить»');}).catch(function(e){toast('Ошибка: '+e.message);});};
+
+document.addEventListener('click',function(e){
+ var tg=e.target.closest('[data-tgoff]');if(tg){e.preventDefault();if(confirm('Отключить этот Telegram?'))Store.tgOff(tg.dataset.tgoff).then(function(){paint();});return;}
+ var t=e.target.closest('[data-tab],[data-act],[data-st],[data-o],[data-f],[data-view],[data-kpi],[data-cs],[data-cl],[data-sp],[data-cg],[data-up],[data-restore]');if(!t)return;var i=+t.dataset.i,a=t.dataset.act;
+ if(t.id==='ov'){return;}
+ if(t.dataset.tab){if(t.dataset.tab===tab)return;tab=t.dataset.tab;if(tab!=='orders')sel=null;paint();window.scrollTo(0,0);return;}
+ if(t.dataset.o){sel=+t.dataset.o;document.querySelectorAll('.o.sel').forEach(function(x){x.classList.remove('sel');});t.classList.add('sel');var d=$('#det');d.innerHTML=detHtml();if(mobile()){d.classList.add('open');d.scrollTop=0;document.body.style.overflow='hidden';}return;}
+ if(t.dataset.st&&sel){var o=getO(sel);if(o&&o.status!==t.dataset.st)patch(sel,{status:t.dataset.st},'Статус: '+STN[t.dataset.st]).then(function(){paint();});return;}
+ if(t.dataset.f){fst=t.dataset.f;paint();return;}
+ if(t.dataset.view){view=t.dataset.view;paint();return;}
+ if(t.dataset.kpi){var k=t.dataset.kpi;if(k==='new'){fst='new';q='';view='list';}else{fst='active';q='';view='days';}paint();if(k!=='new'){var g=document.querySelectorAll('.grp');for(var j=0;j<g.length;j++)if(g[j].textContent.indexOf(k==='today'?'сегодня':'завтра')===0){g[j].scrollIntoView({behavior:'smooth',block:'start'});break;}}return;}
+ if(t.dataset.cs){csort=t.dataset.cs;paint();return;}
+ if(t.dataset.cl){if(e.target.closest('a'))return;q=t.dataset.cl;fst='all';view='list';tab='orders';sel=null;paint();window.scrollTo(0,0);return;}
+ if(t.dataset.sp){statsP=t.dataset.sp;paint();return;}
+ if(t.dataset.cg){cgrp=t.dataset.cg;paint();return;}
+ if(t.dataset.up){upKey=t.dataset.up;$('#file').click();return;}
+ if(t.dataset.restore){if(!confirm('Вернуть сайт к версии от '+t.closest('.row').textContent.replace('Вернуть','').trim()+'?'))return;Store.restore(+t.dataset.restore).then(function(d){D=d;markSaved();toast('Версия восстановлена');paint();}).catch(function(x){toast('Ошибка: '+x.message);});return;}
+ if(!a)return;
+ if(a==='save'){if(!dirty())return;t.disabled=true;Store.save(D).then(function(){markSaved();toast('✅ Сохранено — сайт обновлён');}).catch(function(x){toast('Ошибка: '+x.message);}).then(function(){t.disabled=false;});return;}
+ if(a==='undo'){if(!confirm('Отменить несохранённые изменения?'))return;D=Store.normalize(JSON.parse(saved));upd();paint();return;}
+ if(a==='closeDet'){$('#det').classList.remove('open');document.body.style.overflow='';sel=null;document.querySelectorAll('.o.sel').forEach(function(x){x.classList.remove('sel');});return;}
+ if(a==='newOrder'){orderForm(null);return;}
+ if(a==='edit'){orderForm(getO(sel));return;}
+ if(a==='closeModal'){closeModal();if(tab==='items')paint();return;}
+ if(a==='addLine'){F.items.push({name:'',price:0,qty:1});paintForm();return;}
+ if(a==='delLine'){F.items.splice(i,1);if(!F.items.length)F.items.push({name:'',price:0,qty:1});paintForm();return;}
+ if(a==='saveOrder'){saveOrder(t);return;}
+ if(a==='delOrder'){var od=getO(sel);if(!od||!confirm('Удалить заказ №'+od.id+' ('+(od.name||'')+')? Его нельзя будет вернуть.'))return;Store.delOrder(od.id).then(function(){O=O.filter(function(x){return x.id!==od.id;});sel=null;document.body.style.overflow='';toast('Заказ удалён');paint();}).catch(function(x){toast('Ошибка: '+x.message);});return;}
+ if(a==='copy'){var oc=getO(sel);var txt=tplText(oc,'confirm').replace(/^.*\n/,'Заказ №'+oc.id+'\n')+'\n👤 '+(oc.name||'')+'\n📞 '+(oc.phone||'')+(oc.comment?'\n💬 '+oc.comment:'');(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){toast('Скопировано');},function(){prompt('Скопируйте:',txt);});return;}
+ if(a==='csv'){csv();return;}
+ if(a==='groups'){pGroups();return;}
+ if(a==='addGroup'){D.groups.push({id:'g'+Date.now().toString(36),name:'Новый раздел',icon:'🎈'});upd();pGroups();return;}
+ if(a==='delGroup'){var gg=D.groups[i];if(D.items.some(function(x){return x.grp===gg.id;})){toast('В разделе есть наборы — сначала перенесите их');return;}D.groups.splice(i,1);upd();pGroups();return;}
+ if(a==='clrImg'){var kk=t.dataset.k;if(/^hero\.photos\./.test(kk))D.hero.photos[+kk.split('.')[2]]='';else setK(kk,'');upd();paint();return;}
+ if(a==='pass'){var p=$('#p1').value.trim();if(p.length<6){toast('Минимум 6 символов');return;}Store.changePassword(p).then(function(){$('#p1').value='';toast('Пароль изменён');}).catch(function(x){toast('Ошибка: '+x.message);});return;}
+ if(a==='logout'){if(dirty()&&!confirm('Есть несохранённые изменения. Всё равно выйти?'))return;Store.logout();D=null;clearInterval(start.t);gate();return;}
+ if(a==='reset'){if(confirm('Точно вернуть каталог и тексты к исходным?'))Store.reset().then(function(d){D=d;markSaved();toast('Сброшено');paint();});return;}
+ if(a==='addItem'){var g0=cgrp!=='all'?cgrp:(D.groups[0]||{}).id;D.items.push({id:'i'+Date.now().toString(36),grp:g0,name:'Новый набор',desc:'',price:0,colors:['#f6c9d4','#ffffff','#d9b26b'],on:true,img:''});}
+ if(a==='delItem'){if(!confirm('Удалить «'+D.items[i].name+'»?'))return;D.items.splice(i,1);}
  if(a==='up'&&i>0)D.items.splice(i-1,0,D.items.splice(i,1)[0]);
  if(a==='down'&&i<D.items.length-1)D.items.splice(i+1,0,D.items.splice(i,1)[0]);
- if(a==='addPromo')D.promo.items.push({tag:'Акция',title:'Новая акция',text:'',price:0,old:0});
- if(a==='delPromo')D.promo.items.splice(i,1);
+ if(a==='addPromo')D.promo.items.push({tag:'Акция',title:'Новая акция',text:'',price:0,old:0,img:''});
+ if(a==='delPromo'){if(!confirm('Удалить акцию?'))return;D.promo.items.splice(i,1);}
  if(a==='addFaq')D.faq.push({q:'Новый вопрос',a:''});if(a==='delFaq')D.faq.splice(i,1);
  if(a==='addRev')D.reviews.push({name:'',text:' '});if(a==='delRev')D.reviews.splice(i,1);
- if(a==='pass'){var p=$('#p1').value.trim();if(p.length<6){toast('Минимум 6 символов');return;}Store.changePassword(p).then(function(){toast('Пароль изменён');}).catch(function(x){toast('Ошибка: '+x.message);});return;}
- if(a==='reset'){if(confirm('Точно сбросить?'))Store.reset().then(function(d){D=d;toast('Сброшено');paint();});return;}
- paint();});
-function paintTg(){Store.tgInfo().then(function(r){var el=$('#tgSt');el.innerHTML=(r.chats?'Подключено телефонов: '+r.chats+'. ':'Пока не подключено. ')+'Новые заказы с сайта будут приходить вам в Telegram.<br><br><button class="btn g" id="tgOn">'+(r.chats?'Подключить ещё телефон':'Подключить Telegram')+'</button>';
- $('#tgOn').onclick=function(){var w=window.open('about:blank','_blank');Store.tgLink().then(function(x){if(w)w.location.href=x.url;else location.href=x.url;}).catch(function(x){if(w)w.close();toast('Ошибка: '+x.message);});};}).catch(function(){$('#tgSt').textContent='Telegram пока недоступен.';});}
+ upd();paint();});
+$('#ov').onclick=function(){closeModal();if(tab==='items')paint();};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&F!==null||e.key==='Escape'&&$('#modal').classList.contains('on'))closeModal();});
+
 if(Store.authed())start();else gate();
 })();
 </script>
