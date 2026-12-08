@@ -36,7 +36,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--acc)}
 .nav button.on{background:var(--acc);color:#2a1018;border-color:var(--acc)}
 .nav .cnt{background:var(--red);color:#fff;border-radius:99px;font-size:11.5px;min-width:20px;height:20px;padding:0 6px;display:grid;place-items:center;font-weight:800}
 .nav button.on .cnt{background:#2a1018;color:var(--acc)}
-main{padding:4px 14px 120px;max-width:1500px}
+main{padding:4px 14px 120px;max-width:1500px;min-width:0}
 h2.t{font-size:22px;margin:6px 0 4px}
 .card{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
 .card h3{font-size:16px;margin-bottom:10px}
@@ -133,6 +133,8 @@ h2.t{font-size:22px;margin:6px 0 4px}
 .phb{display:grid;gap:6px;margin-top:8px}
 .ic.off{opacity:.55}
 .grow{display:grid;grid-template-columns:52px 1fr 34px;gap:6px;align-items:center;margin-bottom:6px}
+.gch{display:flex;flex-wrap:wrap;gap:6px}.gc{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:13.5px;cursor:pointer}.gc input{width:16px;height:16px;accent-color:var(--acc)}.gc.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,transparent)}
+.gcard{display:grid;grid-template-columns:110px 1fr;gap:12px;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px}.gcard .ph{width:110px;height:110px}
 .hph{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .hph .ph{width:100%;height:170px}
 @media(max-width:560px){
@@ -215,6 +217,7 @@ function rel(s){if(!s)return '';var t=today();if(s===t)return 'сегодня';i
 function fts(ts){return new Date(ts).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});}
 function sum(o){return o.final||o.total||0;}
 function stc(s){return 'var(--st-'+s+')';}
+function gsOf(x){return x.grps&&x.grps.length?x.grps:[x.grp];}
 function itemsTxt(o){return (o.items||[]).map(function(x){return x.name+(x.qty>1?' ×'+x.qty:'');}).join(', ');}
 function dirty(){return D&&JSON.stringify(D)!==saved;}
 function markSaved(){saved=JSON.stringify(D);upd();}
@@ -368,19 +371,23 @@ function fld(l,k,v,ph){return '<label class="fld">'+esc(l)+'<input data-k="'+k+'
 function area(l,k,v,r){return '<label class="fld">'+esc(l)+'<textarea rows="'+(r||3)+'" data-k="'+k+'">'+esc(v)+'</textarea></label>';}
 function pic(url,def,colors,tag){var u=url||def;return '<div class="ph">'+(u?'<img src="'+esc(u)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'<span style="font-size:40px">🎈</span>'+(u?'<span class="tag">'+(url?'своё фото':tag||'фото из Instagram')+'</span>':'')+'</div>';}
 var cgrp='all';
-function pItems(v){var vis=D.items.map(function(x,i){return [x,i];}).filter(function(a){return cgrp==='all'||a[0].grp===cgrp;});
+function pItems(v){var vis=D.items.map(function(x,i){return [x,i];}).filter(function(a){return cgrp==='all'||gsOf(a[0]).indexOf(cgrp)>=0;});
  v.innerHTML='<h2 class="t">Каталог</h2><p class="muted" style="margin-bottom:12px">Наборы, цены и фото на сайте. После изменений нажмите «Сохранить» внизу.</p>'+
- '<div class="chips"><button class="chip'+(cgrp==='all'?' on':'')+'" data-cg="all">Все <i>'+D.items.length+'</i></button>'+D.groups.map(function(g){return '<button class="chip'+(cgrp===g.id?' on':'')+'" data-cg="'+esc(g.id)+'">'+esc((g.icon||'')+' '+g.name)+' <i>'+D.items.filter(function(x){return x.grp===g.id;}).length+'</i></button>';}).join('')+'<button class="chip" data-act="groups">✏️ Разделы</button></div>'+
+ '<div class="chips"><button class="chip'+(cgrp==='all'?' on':'')+'" data-cg="all">Все <i>'+D.items.length+'</i></button>'+D.groups.map(function(g){return '<button class="chip'+(cgrp===g.id?' on':'')+'" data-cg="'+esc(g.id)+'">'+esc((g.icon||'')+' '+g.name)+' <i>'+D.items.filter(function(x){return gsOf(x).indexOf(g.id)>=0;}).length+'</i></button>';}).join('')+'<button class="chip" data-act="groups">✏️ Категории</button></div>'+
  '<div class="cat-grid">'+vis.map(function(a){return itemHtml(a[0],a[1]);}).join('')+'</div><button class="btn s" data-act="addItem" style="width:100%;margin:4px 0 8px">+ Добавить набор</button>';}
 function itemHtml(x,i){var opts=D.groups.map(function(g){return '<option value="'+esc(g.id)+'"'+(g.id===x.grp?' selected':'')+'>'+esc(g.name)+'</option>';}).join('');
  return '<div class="card ic'+(x.on?'':' off')+'"><div>'+pic(x.img,PICS.items[x.id])+'<div class="phb"><button class="btn s sm" data-up="items.'+i+'.img">📷 Загрузить фото</button>'+(x.img?'<button class="btn r sm" data-act="clrImg" data-k="items.'+i+'.img">Убрать своё фото</button>':'')+'</div></div><div>'+
  '<div class="row" style="align-items:center;margin-bottom:6px"><div style="flex:1">'+fld('Название','items.'+i+'.name',x.name)+'</div><label class="sw"><input type="checkbox" data-k="items.'+i+'.on" '+(x.on?'checked':'')+'> На сайте</label></div>'+
- area('Описание','items.'+i+'.desc',x.desc,2)+'<div class="row"><label class="fld">Цена, ₸ (0 = по запросу)<input type="number" inputmode="numeric" data-k="items.'+i+'.price" value="'+x.price+'"></label><label class="fld">Раздел<select data-k="items.'+i+'.grp">'+opts+'</select></label></div>'+
+ area('Описание','items.'+i+'.desc',x.desc,2)+'<div class="row"><label class="fld">Цена, ₸ (0 = по запросу)<input type="number" inputmode="numeric" data-k="items.'+i+'.price" value="'+x.price+'"></label></div><div class="fld">Категории на сайте (можно несколько)<div class="gch">'+D.groups.map(function(g){var on=gsOf(x).indexOf(g.id)>=0;return '<label class="gc'+(on?' on':'')+'"><input type="checkbox" data-gi="'+i+'" value="'+esc(g.id)+'"'+(on?' checked':'')+'>'+esc((g.icon||'')+' '+g.name)+'</label>';}).join('')+'</div></div>'+
  '<label class="fld"><span>Цвета для рисунка, если нет фото '+x.colors.map(function(c){return '<span class="dot" style="background:'+esc(c)+'"></span>';}).join('')+'</span><input data-k="items.'+i+'.colors" value="'+esc(x.colors.join(', '))+'"></label>'+
  '<div class="row"><button class="btn s sm" data-act="up" data-i="'+i+'" title="Выше">↑</button><button class="btn s sm" data-act="down" data-i="'+i+'" title="Ниже">↓</button><span style="flex:1"></span><button class="btn r sm" data-act="delItem" data-i="'+i+'">Удалить</button></div></div></div>';}
-function pGroups(){$('#modal').innerHTML='<h3><span>Разделы каталога</span><button class="btn s sm" data-act="closeModal">✕</button></h3><p class="muted" style="margin-bottom:10px">Значок (эмодзи) и название. Раздел с наборами удалить нельзя — сначала перенесите наборы.</p>'+
- D.groups.map(function(g,i){return '<div class="grow"><input data-k="groups.'+i+'.icon" value="'+esc(g.icon||'')+'"><input data-k="groups.'+i+'.name" value="'+esc(g.name)+'"><button class="btn r sm" data-act="delGroup" data-i="'+i+'">✕</button></div>';}).join('')+
- '<div class="row" style="margin-top:10px"><button class="btn s" data-act="addGroup">+ Раздел</button><span style="flex:1"></span><button class="btn" data-act="closeModal">Готово</button></div>';
+function pGroups(){$('#modal').innerHTML='<h3><span>Категории на сайте</span><button class="btn s sm" data-act="closeModal">✕</button></h3><p class="muted" style="margin-bottom:10px">Это плитки «Для кого шары?» на главной. Фото плитки — своё или первое фото набора из категории. Категорию с наборами удалить нельзя — сначала уберите из неё наборы.</p>'+
+ D.groups.map(function(g,i){var first=D.items.filter(function(x){return gsOf(x).indexOf(g.id)>=0&&(x.img||PICS.items[x.id]);})[0];
+  return '<div class="gcard"><div>'+pic(g.img,first&&(first.img||PICS.items[first.id]),null,'фото набора')+'<div class="phb"><button class="btn s sm" data-up="groups.'+i+'.img">📷 Фото</button>'+(g.img?'<button class="btn r sm" data-act="clrImg" data-k="groups.'+i+'.img">Убрать</button>':'')+'</div></div><div>'+
+  '<div class="grow"><input data-k="groups.'+i+'.icon" value="'+esc(g.icon||'')+'" title="Значок"><input data-k="groups.'+i+'.name" value="'+esc(g.name)+'" placeholder="Название"><button class="btn r sm" data-act="delGroup" data-i="'+i+'">✕</button></div>'+
+  '<input data-k="groups.'+i+'.sub" value="'+esc(g.sub||'')+'" placeholder="Подпись, например: Мамам, любимым, подругам">'+
+  '<div class="row" style="margin-top:8px"><button class="btn s sm" data-act="gUp" data-i="'+i+'">↑</button><button class="btn s sm" data-act="gDown" data-i="'+i+'">↓</button></div></div></div>';}).join('')+
+ '<div class="row" style="margin-top:10px"><button class="btn s" data-act="addGroup">+ Категория</button><span style="flex:1"></span><button class="btn" data-act="closeModal">Готово</button></div>';
  $('#ov').classList.add('on');$('#modal').classList.add('on');}
 function pPromo(v){v.innerHTML='<h2 class="t">Акции</h2><div class="card"><label class="sw"><input type="checkbox" data-k="promo.on" '+(D.promo.on?'checked':'')+'> Показывать блок «Акции этого месяца» на сайте</label></div><div class="cat-grid">'+
  D.promo.items.map(function(x,i){return '<div class="card ic"><div>'+pic(x.img,PICS.promo[i])+'<div class="phb"><button class="btn s sm" data-up="promo.items.'+i+'.img">📷 Загрузить фото</button>'+(x.img?'<button class="btn r sm" data-act="clrImg" data-k="promo.items.'+i+'.img">Убрать своё фото</button>':'')+'</div></div><div>'+
@@ -391,7 +398,9 @@ function pHome(v){var s=D.settings,h=D.hero;
  v.innerHTML='<h2 class="t">Главная и контакты</h2><div class="cols2"><div><div class="card"><h3>Главный экран</h3>'+fld('Заголовок (2 последних слова выделяются красивым шрифтом)','hero.title',h.title)+area('Подзаголовок','hero.sub',h.sub)+
  '<div class="sec">Фото справа (видно на компьютере)</div><div class="hph">'+[0,1].map(function(i){return '<div>'+pic(h.photos[i],PICS.hero[i])+'<div class="phb"><button class="btn s sm" data-up="hero.photos.'+i+'">📷 Загрузить фото</button>'+(h.photos[i]?'<button class="btn r sm" data-act="clrImg" data-k="hero.photos.'+i+'">Вернуть прежнее</button>':'')+'</div></div>';}).join('')+'</div></div>'+
  '<div class="card"><h3>Обучение</h3><label class="sw" style="margin-bottom:10px"><input type="checkbox" data-k="course.on" '+(D.course.on?'checked':'')+'> Показывать блок</label>'+fld('Название','course.title',D.course.title)+area('Описание','course.text',D.course.text)+'</div></div>'+
- '<div class="card"><h3>Контакты</h3>'+fld('WhatsApp для заказов (только цифры, с 7)','settings.wa',s.wa,'77770257400')+fld('Телефон для показа','settings.phone',s.phone)+fld('Адрес','settings.address',s.address)+fld('Режим работы','settings.hours',s.hours)+fld('Instagram (без @)','settings.instagram',s.instagram)+fld('Ссылка на 2ГИС','settings.gis',s.gis)+area('Текст про доставку','settings.delivery',s.delivery)+'</div></div>';}
+ '<div><div class="card"><h3>Контакты</h3>'+fld('WhatsApp для заказов (только цифры, с 7)','settings.wa',s.wa,'77770257400')+fld('Телефон для показа','settings.phone',s.phone)+fld('Адрес','settings.address',s.address)+fld('Режим работы','settings.hours',s.hours)+fld('Instagram (без @)','settings.instagram',s.instagram)+fld('Ссылка на 2ГИС','settings.gis',s.gis)+area('Текст про доставку','settings.delivery',s.delivery)+area('Про оплату (блок «Доставка и заказ»)','settings.pay',s.pay,2)+'</div>'+
+ '<div class="card"><h3>Разделы сайта</h3><p class="muted" style="margin-bottom:10px">Сайт сделан простым: категории, доставка, вопросы и контакты. Остальные блоки можно включить.</p>'+
+ [['promo.on','Акции месяца',D.promo.on],['sections.marq','Бегущая строка под первым экраном',D.sections.marq],['sections.why','«Почему выбирают нас»',D.sections.why],['sections.decor','Фотозоны и обучение',D.sections.decor],['sections.reviews','Отзывы и рейтинг',D.sections.reviews]].map(function(x){return '<label class="sw" style="margin-bottom:10px"><input type="checkbox" data-k="'+x[0]+'" '+(x[2]?'checked':'')+'> '+x[1]+'</label>';}).join('')+'</div></div></div>';}
 function pFaq(v){v.innerHTML='<h2 class="t">Вопросы и отзывы</h2><div class="cols2"><div><div class="sec">Частые вопросы</div>'+D.faq.map(function(f,i){return '<div class="card">'+fld('Вопрос','faq.'+i+'.q',f.q)+area('Ответ','faq.'+i+'.a',f.a)+'<div class="row"><span style="flex:1"></span><button class="btn r sm" data-act="delFaq" data-i="'+i+'">Удалить</button></div></div>';}).join('')+'<button class="btn s" data-act="addFaq" style="width:100%;margin-bottom:8px">+ Добавить вопрос</button></div>'+
  '<div><div class="sec">Отзывы на сайте</div><p class="muted" style="margin-bottom:10px">Добавляйте только настоящие отзывы клиентов.</p>'+D.reviews.map(function(r,i){return '<div class="card">'+fld('Имя','reviews.'+i+'.name',r.name)+area('Текст','reviews.'+i+'.text',r.text)+'<div class="row"><span style="flex:1"></span><button class="btn r sm" data-act="delRev" data-i="'+i+'">Удалить</button></div></div>';}).join('')+'<button class="btn s" data-act="addRev" style="width:100%;margin-bottom:8px">+ Добавить отзыв</button></div></div>';}
 function pSet(v){v.innerHTML='<h2 class="t">Настройки</h2><div class="cols2"><div><div class="card"><h3>🔔 Уведомления о заказах</h3><p class="muted" id="tgSt">Проверяю Telegram…</p>'+
@@ -423,6 +432,8 @@ document.addEventListener('input',function(e){var t=e.target,k=t.dataset.k;
  if(F&&t.dataset.ff){F[t.dataset.ff]=t.value;if(t.dataset.ff==='mode')paintForm();return;}
  if(F&&t.dataset.li!==undefined){F.items[+t.dataset.li][t.dataset.lk]=t.value;}});
 document.addEventListener('change',function(e){var t=e.target;
+ if(t.dataset.gi!==undefined){var it=D.items[+t.dataset.gi],gl=gsOf(it).slice(),v=t.value,ix=gl.indexOf(v);if(t.checked&&ix<0)gl.push(v);if(!t.checked&&ix>=0){if(gl.length===1){t.checked=true;toast('Набор должен быть хотя бы в одной категории');return;}gl.splice(ix,1);}
+  it.grps=D.groups.map(function(g){return g.id;}).filter(function(id){return gl.indexOf(id)>=0;});it.grp=it.grps[0];upd();paint();return;}
  if(t.dataset.k&&t.type==='checkbox'){setK(t.dataset.k,t.checked);if(tab==='items')paint();}
  if(t.dataset.k&&t.tagName==='SELECT'&&tab==='items')paint();
  if(F&&t.dataset.ff==='mode'){F.mode=t.value;paintForm();}
@@ -431,7 +442,7 @@ document.addEventListener('change',function(e){var t=e.target;
 document.addEventListener('focusout',function(e){if(e.target.id==='note'&&sel){var o=getO(sel),v=e.target.value;if(o&&(o.note||'')!==v)patch(sel,{note:v},'Заметка сохранена');}});
 var upKey=null;
 $('#file').onchange=function(){var f=this.files[0];this.value='';if(!f||!upKey)return;var k=upKey;toast('Загружаю фото…');
- Store.upload(f).then(function(url){setK(k,url);paint();toast('Фото загружено — нажмите «Сохранить»');}).catch(function(e){toast('Ошибка: '+e.message);});};
+ Store.upload(f).then(function(url){setK(k,url);if(/^groups\./.test(k))pGroups();else paint();toast('Фото загружено — нажмите «Сохранить»');}).catch(function(e){toast('Ошибка: '+e.message);});};
 
 document.addEventListener('click',function(e){
  var tg=e.target.closest('[data-tgoff]');if(tg){e.preventDefault();if(confirm('Отключить этот Telegram?'))Store.tgOff(tg.dataset.tgoff).then(function(){paint();});return;}
@@ -463,13 +474,15 @@ document.addEventListener('click',function(e){
  if(a==='copy'){var oc=getO(sel);var txt=tplText(oc,'confirm').replace(/^.*\n/,'Заказ №'+oc.id+'\n')+'\n👤 '+(oc.name||'')+'\n📞 '+(oc.phone||'')+(oc.comment?'\n💬 '+oc.comment:'');(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){toast('Скопировано');},function(){prompt('Скопируйте:',txt);});return;}
  if(a==='csv'){csv();return;}
  if(a==='groups'){pGroups();return;}
- if(a==='addGroup'){D.groups.push({id:'g'+Date.now().toString(36),name:'Новый раздел',icon:'🎈'});upd();pGroups();return;}
- if(a==='delGroup'){var gg=D.groups[i];if(D.items.some(function(x){return x.grp===gg.id;})){toast('В разделе есть наборы — сначала перенесите их');return;}D.groups.splice(i,1);upd();pGroups();return;}
- if(a==='clrImg'){var kk=t.dataset.k;if(/^hero\.photos\./.test(kk))D.hero.photos[+kk.split('.')[2]]='';else setK(kk,'');upd();paint();return;}
+ if(a==='addGroup'){D.groups.push({id:'g'+Date.now().toString(36),name:'Новая категория',icon:'🎈',sub:''});upd();pGroups();return;}
+ if(a==='delGroup'){var gg=D.groups[i];if(D.items.some(function(x){return gsOf(x).indexOf(gg.id)>=0;})){toast('В категории есть наборы — сначала уберите их оттуда');return;}D.groups.splice(i,1);upd();pGroups();return;}
+ if(a==='gUp'&&i>0){D.groups.splice(i-1,0,D.groups.splice(i,1)[0]);upd();pGroups();return;}
+ if(a==='gDown'&&i<D.groups.length-1){D.groups.splice(i+1,0,D.groups.splice(i,1)[0]);upd();pGroups();return;}
+ if(a==='clrImg'){var kk=t.dataset.k;if(/^hero\.photos\./.test(kk))D.hero.photos[+kk.split('.')[2]]='';else setK(kk,'');upd();if(/^groups\./.test(kk))pGroups();else paint();return;}
  if(a==='pass'){var p=$('#p1').value.trim();if(p.length<6){toast('Минимум 6 символов');return;}Store.changePassword(p).then(function(){$('#p1').value='';toast('Пароль изменён');}).catch(function(x){toast('Ошибка: '+x.message);});return;}
  if(a==='logout'){if(dirty()&&!confirm('Есть несохранённые изменения. Всё равно выйти?'))return;Store.logout();D=null;clearInterval(start.t);gate();return;}
  if(a==='reset'){if(confirm('Точно вернуть каталог и тексты к исходным?'))Store.reset().then(function(d){D=d;markSaved();toast('Сброшено');paint();});return;}
- if(a==='addItem'){var g0=cgrp!=='all'?cgrp:(D.groups[0]||{}).id;D.items.push({id:'i'+Date.now().toString(36),grp:g0,name:'Новый набор',desc:'',price:0,colors:['#f6c9d4','#ffffff','#d9b26b'],on:true,img:''});}
+ if(a==='addItem'){var g0=cgrp!=='all'?cgrp:(D.groups[0]||{}).id;D.items.push({id:'i'+Date.now().toString(36),grp:g0,grps:[g0],name:'Новый набор',desc:'',price:0,colors:['#f6c9d4','#ffffff','#d9b26b'],on:true,img:''});}
  if(a==='delItem'){if(!confirm('Удалить «'+D.items[i].name+'»?'))return;D.items.splice(i,1);}
  if(a==='up'&&i>0)D.items.splice(i-1,0,D.items.splice(i,1)[0]);
  if(a==='down'&&i<D.items.length-1)D.items.splice(i+1,0,D.items.splice(i,1)[0]);

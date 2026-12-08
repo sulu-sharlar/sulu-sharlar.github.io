@@ -59,10 +59,13 @@ window.Store = (function () {
       x.id = x.id || ('i' + Date.now().toString(36) + i); x.name = x.name || ''; x.desc = x.desc || '';
       x.price = +x.price || 0; x.on = x.on !== false; x.img = x.img || '';
       x.colors = arr(x.colors).length ? x.colors : ['#f6c9d4', '#ffffff', '#d9b26b'];
-      if (gid.indexOf(x.grp) < 0 && gid.length) x.grp = gid[0];
+      x.grps = arr(x.grps).filter(function (g) { return gid.indexOf(g) >= 0; });
+      if (!x.grps.length) x.grps = gid.indexOf(x.grp) >= 0 ? [x.grp] : (gid.length ? [gid[0]] : []);
+      x.grp = x.grps[0] || x.grp;
       return x;
     });
     d.course = d.course || {}; d.course.on = d.course.on !== false;
+    d.sections = d.sections || {}; ['marq', 'why', 'decor', 'reviews'].forEach(function (k) { d.sections[k] = !!d.sections[k]; });
     d.reviews = arr(d.reviews).filter(function (r) { return r && r.text; });
     d.faq = arr(d.faq).filter(function (f) { return f && f.q; });
     d.rev = +d.rev || 1;

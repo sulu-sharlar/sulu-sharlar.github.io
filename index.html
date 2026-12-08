@@ -284,6 +284,42 @@ footer .logo b{color:#f7c8d4}
  .quick button{padding:0 13px}
 }
 @media(min-width:1400px){.wrap{max-width:1260px}}
+/* --- простая структура: категории + доставка --- */
+#cats{padding-top:60px;scroll-margin-top:70px}#delivery{scroll-margin-top:70px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ct{position:relative;display:block;height:230px;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:left;padding:0;transition:transform .25s,box-shadow .25s;color:#fff}
+.ct:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.ct .art,.ct img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ct .art{display:grid;place-items:center;padding-bottom:40px}
+.ct:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(40,14,26,.78))}
+.ct .tx{position:absolute;left:16px;right:16px;bottom:14px;z-index:1}
+.ct .tx b{display:block;font-size:21px;line-height:1.15;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+.ct .tx small{display:block;font-size:13px;opacity:.9;margin-top:2px}
+.ct .ico{position:absolute;left:14px;top:14px;z-index:1;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:22px}
+.ct .n{position:absolute;right:14px;top:14px;z-index:1;background:rgba(255,255,255,.92);color:#3b2430;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:800}
+.ct.idea{background:linear-gradient(150deg,var(--rose),var(--deep))}
+.ct.idea:after{display:none}
+.backc{display:inline-flex;font-weight:800;color:var(--deep);margin-bottom:14px;font-size:15px}
+.catEmpty{grid-column:1/-1;background:var(--card);border:1px dashed var(--line);border-radius:var(--r);padding:34px 20px;text-align:center;color:var(--muted)}
+.catEmpty .big{font-size:46px;margin-bottom:6px}.catEmpty .btn{margin-top:14px}
+.dlv{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.dv{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.dv .ic{width:52px;height:52px;border-radius:16px;background:var(--bg2);display:grid;place-items:center;font-size:26px;margin-bottom:14px}
+.dv h4{font-size:18px;margin-bottom:6px}.dv p{color:var(--muted);font-size:14.5px}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.steps3 div{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-weight:700;font-size:15px}
+.steps3 b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center}
+@media(max-width:980px){
+ .cats{grid-template-columns:repeat(2,1fr);gap:12px}
+ .ct{height:170px;border-radius:22px}
+ .ct .tx b{font-size:17px}.ct .tx small{font-size:12px}
+ .ct .ico{width:38px;height:38px;font-size:19px;left:10px;top:10px;border-radius:12px}.ct .n{right:10px;top:10px}
+ .ct .tx{left:12px;right:12px;bottom:11px}
+ .dlv{grid-template-columns:1fr 1fr}.steps3{grid-template-columns:1fr}
+ .sky{display:none}
+ #cats{padding-top:34px}
+}
+@media(max-width:560px){.dlv{grid-template-columns:1fr}.stats{display:none}.dv{padding:18px;display:grid;grid-template-columns:48px 1fr;gap:0 14px}.dv .ic{grid-row:1/3;margin:0;width:48px;height:48px}.dv h4{margin:2px 0 2px}}
 </style>
 </head>
 <body>
@@ -292,7 +328,7 @@ footer .logo b{color:#f7c8d4}
 
 <header><div class="wrap nav">
  <a class="logo" href="#top" aria-label="Sulu Sharlar"><span class="mark"><span>Sulu<br>Sharlar</span></span><b>Sulu Sharlar</b></a>
- <nav class="links"><a href="#promo">Акции</a><a href="#catalog">Каталог</a><a href="#how">Как заказать</a><a href="#decor">Фотозоны</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+ <nav class="links"><a href="#cats">Категории</a><a href="#catalog">Наборы</a><a href="#delivery">Доставка</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a></nav>
  <button class="cartBtn" id="cartBtn" aria-label="Корзина">🛍 <span>Заказ</span><i id="cnt">0</i></button>
  <button class="gear" id="gearBtn" aria-label="Настройки">⚙️</button>
 </div></header>
@@ -305,8 +341,7 @@ footer .logo b{color:#f7c8d4}
    <span class="kicker">🎈 Студия воздушного декора · Астана</span>
    <h1 id="hTitle">Воздушные шары, которые <span class="script">делают праздник</span></h1>
    <p class="lead" id="hSub">Шары на выписку, день рождения, гендер-пати и фотозоны в Астане. Соберём, надуём гелием и привезём к нужному часу.</p>
-   <div class="btns"><a class="btn pri" href="#catalog">Выбрать шары →</a><a class="btn wa" id="heroWa" href="#" target="_blank" rel="noopener">💬 Заказать в WhatsApp</a></div>
-   <div class="quick"><p>Что празднуете? Покажем подходящие шары:</p><div id="quick"></div></div>
+   <div class="btns"><a class="btn pri" href="#cats">Выбрать шары →</a><a class="btn wa" id="heroWa" href="#" target="_blank" rel="noopener">💬 Заказать в WhatsApp</a></div>
    <div class="stats">
     <div><b>5 лет</b><span>украшаем праздники</span></div>
     <div><b>30 000+</b><span>праздников</span></div>
@@ -320,7 +355,13 @@ footer .logo b{color:#f7c8d4}
  </div>
 </section>
 
-<div class="marq" aria-hidden="true"><div id="marq"></div></div>
+<section id="cats"><div class="wrap">
+ <h2 class="h2 rv">Для кого <span class="script">шары?</span></h2>
+ <p class="sub rv">Нажмите на категорию — покажем готовые наборы с ценами.</p>
+ <div class="cats" id="catTiles"></div>
+</div></section>
+
+<div class="marq" id="marqBox" aria-hidden="true"><div id="marq"></div></div>
 
 <section id="promo"><div class="wrap">
  <h2 class="h2 rv">Акции <span class="script">этого месяца</span></h2>
@@ -329,25 +370,27 @@ footer .logo b{color:#f7c8d4}
 </div></section>
 
 <section id="catalog" style="padding-top:20px"><div class="wrap">
- <h2 class="h2 rv">Каталог <span class="script">шаров</span></h2>
- <p class="sub rv">Выберите набор, добавьте в заказ и отправьте — мы ответим в WhatsApp, уточним цвета, надпись и время доставки.</p>
+ <a class="backc" href="#cats">← Все категории</a>
+ <h2 class="h2" id="catT">Все <span class="script">наборы</span></h2>
+ <p class="sub" id="catS">Добавьте набор в заказ и отправьте — мы ответим в WhatsApp, уточним цвета, надпись и время доставки.</p>
  <div class="tabs" id="tabs"></div>
  <div class="grid" id="grid"></div>
  <p class="note">Не нашли нужное? Соберём шары по вашей идее — пришлите фото-пример в WhatsApp.</p>
 </div></section>
 
-<section id="how" style="background:var(--bg2)"><div class="wrap">
- <h2 class="h2 rv center">Как <span class="script">заказать</span></h2>
- <p class="sub rv center" style="margin-left:auto;margin-right:auto;text-align:center">Четыре простых шага — и шары уже летят к вам.</p>
- <div class="steps">
-  <div class="step rv"><h4>Выберите набор</h4><p>В каталоге или пришлите свою идею — подберём цвета под праздник.</p></div>
-  <div class="step rv"><h4>Оформите заказ</h4><p>Дата, время, адрес и надпись на шаре — всё в одной форме.</p></div>
-  <div class="step rv"><h4>Подтвердим в WhatsApp</h4><p>Менеджер уточнит детали и стоимость доставки.</p></div>
-  <div class="step rv"><h4>Получите шары</h4><p>Привезём к роддому, домой, в ресторан — точно ко времени.</p></div>
+<section id="delivery" style="background:var(--bg2)"><div class="wrap">
+ <h2 class="h2 rv">Доставка <span class="script">и заказ</span></h2>
+ <p class="sub rv">Всё просто: выбираете набор, мы подтверждаем в WhatsApp и привозим.</p>
+ <div class="dlv">
+  <div class="dv rv"><div class="ic">🚗</div><h4>Доставка по Астане</h4><p id="dDel">Доставка по всей Астане. Стоимость зависит от района — менеджер скажет сразу при подтверждении заказа.</p></div>
+  <div class="dv rv"><div class="ic">🏠</div><h4>Самовывоз</h4><p id="dPick">пр. Шакарим Кудайбердыулы, 31</p></div>
+  <div class="dv rv"><div class="ic">🕐</div><h4>Когда</h4><p id="dHours">Ежедневно 10:00–22:00. Привезём к роддому, домой или в ресторан к нужному часу.</p></div>
+  <div class="dv rv"><div class="ic">💳</div><h4>Оплата</h4><p id="dPay">Заказ подтверждается после предоплаты — детали менеджер напишет в WhatsApp.</p></div>
  </div>
+ <div class="steps3 rv"><div><b>1</b>Выберите набор и нажмите «В заказ»</div><div><b>2</b>Укажите дату, время и адрес</div><div><b>3</b>Подтвердим в WhatsApp и привезём</div></div>
 </div></section>
 
-<section class="why"><div class="wrap">
+<section class="why" id="whyBox"><div class="wrap">
  <h2 class="h2 rv">Почему выбирают <span class="script">Sulu Sharlar</span></h2>
  <p class="sub rv">За 5 лет мы оформили более 30 000 праздников — и знаем, как сделать день особенным.</p>
  <div class="whys">
@@ -466,13 +509,12 @@ function fixTxt(t){return String(t||'').replace(/Тендер/g,'Гендер').
 function prep(){D.items.forEach(function(x){x.name=fixTxt(x.name);x.desc=fixTxt(x.desc);if(!x.img&&PIC[x.id])x.img=PIC[x.id];});
  D.promo.items.forEach(function(x,i){x.title=fixTxt(x.title);x.text=fixTxt(x.text);if(!x.img&&PPIC[i])x.img=PPIC[i];});
  if(D.settings.decor==='decor_of_sulusharlar')D.settings.decor='';}
-function renderQuick(){$('#quick').innerHTML=D.groups.map(function(g){return '<button type="button" data-g="'+esc(g.id)+'" data-jump="1">'+(g.icon?g.icon+' ':'')+esc(g.name)+'</button>';}).join('');}
 function heroPh(){var el=$('#sky');if(!el||el.querySelector('.show'))return;var ph=D.hero.photos||[],def=(window.SS_PICS||{}).hero||[];
  var a=[ph[0]||def[0],ph[1]||def[1]].filter(Boolean);if(a.length<2)return;var n=0,box=document.createElement('div');box.className='show';
  box.innerHTML=a.map(function(u,i){return '<div class="ph p'+(i+1)+'"><img src="'+esc(u)+'" alt="'+(i?'Шары на выписку':'Связка воздушных шаров')+' — Sulu Sharlar" referrerpolicy="no-referrer"></div>';}).join('');
  box.querySelectorAll('img').forEach(function(im){im.onload=function(){if(++n===2)el.classList.add('has-ph');};im.onerror=function(){box.remove();el.classList.remove('has-ph');};});
  el.insertBefore(box,el.firstChild);}
-function fill(){prep();heroPh();renderQuick();var s=D.settings;
+function fill(){prep();heroPh();var s=D.settings,sc=D.sections||{};
  var tel='tel:+'+s.wa;
  ['#heroWa','#cWa','#waF','#fWa'].forEach(function(id){$(id).href=wa();});
  $('#decorWa').href=wa('Здравствуйте! Хочу обсудить оформление праздника / фотозону.');
@@ -488,16 +530,34 @@ function fill(){prep();heroPh();renderQuick();var s=D.settings;
  if(D.hero.sub)$('#hSub').textContent=D.hero.sub;
  $('#courseBox').hidden=!D.course.on;$('#cTitle').textContent=D.course.title||'';$('#cText').textContent=D.course.text||'';
  $('#yr').textContent=new Date().getFullYear();
- renderPromos();renderTabs();renderGrid();renderFaq();renderRevs();}
+ $('#marqBox').hidden=!sc.marq;$('#whyBox').hidden=!sc.why;$('#decor').hidden=!sc.decor;$('#reviews').hidden=!sc.reviews;
+ $('#dDel').textContent=s.delivery||'';$('#dPick').textContent=(s.address||'')+(s.city?', '+s.city:'')+'. Заберите заказ сами — подготовим к нужному времени.';
+ $('#dHours').textContent=(s.hours||'')+'. Привезём к роддому, домой или в ресторан к нужному часу.';$('#dPay').textContent=s.pay||'';$('#dPay').parentNode.hidden=!s.pay;
+ renderCats();renderPromos();renderTabs();renderGrid();renderFaq();renderRevs();}
 function renderPromos(){var p=D.promo,el=$('#promos');$('#promo').hidden=!p.on||!p.items.length;
  el.innerHTML=p.items.map(function(x,i){var q=cart['promo:'+i];return '<div class="promo rv">'+(x.img?'<div class="pimg"><img src="'+esc(x.img)+'" alt="'+esc(x.title)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>':'<div class="art">'+cluster(i===0?['#f2ddb6','#fff','#d4af37']:i===1?['#f6c9d4','#fff','#e8b4a0']:['#c3d9f2','#f5d58a','#fff'],120,230,i+6)+'</div>')+'<span class="tag">'+esc(x.tag||'Акция')+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p><div class="pr"><b>'+money(x.price)+'</b>'+(x.old?'<s>'+money(x.old)+'</s>':'')+'</div>'+(q?'<div class="stepper" style="align-self:flex-start"><button type="button" data-q="-1" data-id="promo:'+i+'" aria-label="Меньше">−</button><b>'+q+'</b><button type="button" data-q="1" data-id="promo:'+i+'" aria-label="Больше">+</button></div>':'<button class="btn pri sm" data-promo="'+i+'">Добавить в заказ</button>')+'</div>';}).join('');observe();}
 function renderTabs(){var g=[{id:'all',name:'Все',icon:'✨'}].concat(D.groups);
  $('#tabs').innerHTML=g.map(function(x){return '<button class="tab'+(grp===x.id?' on':'')+'" data-g="'+esc(x.id)+'">'+(x.icon?x.icon+' ':'')+esc(x.name)+'</button>';}).join('');}
+function gs(x){return x.grps&&x.grps.length?x.grps:[x.grp];}
+function inG(x,g){return g==='all'||gs(x).indexOf(g)>=0;}
+function gobj(id){for(var i=0;i<D.groups.length;i++)if(D.groups[i].id===id)return D.groups[i];return null;}
+function renderCats(){var used={};
+ $('#catTiles').innerHTML=D.groups.map(function(g,gi){var its=D.items.filter(function(x){return x.on&&inG(x,g.id);}),u=g.img||'';
+  if(!u)for(var k=0;k<its.length;k++)if(its[k].img&&!used[its[k].img]){u=its[k].img;break;}
+  if(u)used[u]=1;var col=g.colors&&g.colors.length?g.colors:['#f6c9d4','#ffffff','#d9b26b'];
+  return '<button type="button" class="ct rv" data-g="'+esc(g.id)+'" data-jump="1" style="background:linear-gradient(160deg,'+shade(col[0],.55)+','+shade(col[1]||col[0],.75)+')">'+
+  '<div class="art">'+cluster(col,150,230,gi+1)+'</div>'+(u?'<img src="'+esc(u)+'" alt="'+esc(g.name)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'')+
+  '<span class="ico">'+esc(g.icon||'🎈')+'</span>'+(its.length?'<span class="n">'+plural(its.length)+'</span>':'')+'<span class="tx"><b>'+esc(g.name)+'</b>'+(g.sub?'<small>'+esc(g.sub)+'</small>':'')+'</span></button>';}).join('')+
+  '<a class="ct idea rv" href="'+wa('Здравствуйте! Хочу заказать шары по своей идее. Пришлю фото-пример.')+'" target="_blank" rel="noopener"><div class="art">'+cluster(['#ffffff','#f7c8d4','#f5d58a'],150,230,9)+'</div><span class="ico">💡</span><span class="tx"><b>Своя идея</b><small>Пришлите фото — соберём такие же</small></span></a>';
+ observe();}
 function gname(id){for(var i=0;i<D.groups.length;i++)if(D.groups[i].id===id)return D.groups[i].name;return '';}
-function renderGrid(){var list=D.items.filter(function(x){return x.on&&(grp==='all'||x.grp===grp);});
+function renderGrid(){var list=D.items.filter(function(x){return x.on&&inG(x,grp);}),G=gobj(grp);
+ if(G){var w=G.name.split(' ');$('#catT').innerHTML=(w.length>1?esc(w.slice(0,-1).join(' '))+' <span class="script">'+esc(w[w.length-1])+'</span>':'<span class="script">'+esc(G.name)+'</span>');$('#catS').textContent=(G.sub?G.sub+'. ':'')+'Добавьте набор в заказ — мы ответим в WhatsApp, уточним цвета, надпись и время.';}
+ else{$('#catT').innerHTML='Все <span class="script">наборы</span>';$('#catS').textContent='Добавьте набор в заказ и отправьте — мы ответим в WhatsApp, уточним цвета, надпись и время доставки.';}
+ if(!list.length){$('#grid').innerHTML='<div class="catEmpty"><div class="big">'+esc(G&&G.icon||'🎈')+'</div><b style="color:var(--ink)">Готовые наборы скоро появятся здесь</b><br>Напишите нам — соберём шары под ваш праздник и пришлём фото примеров.<br><a class="btn wa sm" target="_blank" rel="noopener" href="'+wa('Здравствуйте! Интересуют шары'+(G?' — '+G.name.toLowerCase():'')+'. Покажите варианты, пожалуйста.')+'">💬 Написать в WhatsApp</a></div>';return;}
  $('#grid').innerHTML=list.map(function(x,i){var inC=cart[x.id];
   var pic=x.img?'<img src="'+esc(x.img)+'" alt="'+esc(x.name)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':cluster(x.colors,200,230,i);
-  return '<article class="item rv"><div class="pic" style="background:linear-gradient(160deg,'+shade(x.colors[0],.75)+','+shade(x.colors[1]||x.colors[0],.85)+')"><span class="cat">'+esc(gname(x.grp))+'</span>'+pic+'</div><div class="bd"><h3>'+esc(x.name)+'</h3><p>'+esc(x.desc)+'</p><div class="ft"><b>'+(x.price?'от '+money(x.price):'по запросу')+'</b>'+(x.price?(inC?'<div class="stepper"><button type="button" data-q="-1" data-id="'+esc(x.id)+'" aria-label="Меньше">−</button><b>'+inC+'</b><button type="button" data-q="1" data-id="'+esc(x.id)+'" aria-label="Больше">+</button></div>':'<button class="add" data-add="'+esc(x.id)+'">+ В заказ</button>'):'<a class="add" style="display:grid;place-items:center" target="_blank" rel="noopener" href="'+wa('Здравствуйте! Интересует: '+x.name+'. Подскажите стоимость.')+'">Узнать цену</a>')+'</div></div></article>';}).join('');
+  return '<article class="item rv"><div class="pic" style="background:linear-gradient(160deg,'+shade(x.colors[0],.75)+','+shade(x.colors[1]||x.colors[0],.85)+')"><span class="cat">'+esc(gname(grp!=='all'&&inG(x,grp)?grp:gs(x)[0]))+'</span>'+pic+'</div><div class="bd"><h3>'+esc(x.name)+'</h3><p>'+esc(x.desc)+'</p><div class="ft"><b>'+(x.price?'от '+money(x.price):'по запросу')+'</b>'+(x.price?(inC?'<div class="stepper"><button type="button" data-q="-1" data-id="'+esc(x.id)+'" aria-label="Меньше">−</button><b>'+inC+'</b><button type="button" data-q="1" data-id="'+esc(x.id)+'" aria-label="Больше">+</button></div>':'<button class="add" data-add="'+esc(x.id)+'">+ В заказ</button>'):'<a class="add" style="display:grid;place-items:center" target="_blank" rel="noopener" href="'+wa('Здравствуйте! Интересует: '+x.name+'. Подскажите стоимость.')+'">Узнать цену</a>')+'</div></div></article>';}).join('');
  observe();}
 function renderFaq(){$('#faqList').innerHTML=D.faq.map(function(f){return '<details class="rv"><summary>'+esc(f.q)+'</summary><p>'+esc(f.a)+'</p></details>';}).join('');}
 function renderRevs(){$('#revs').innerHTML=D.reviews.map(function(r){return '<div class="rev rv"><div style="color:#f5b301">★★★★★</div><p>'+esc(r.text)+'</p><small>'+esc(r.name||'')+'</small></div>';}).join('');}
