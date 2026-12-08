@@ -511,7 +511,7 @@ function prep(){D.items.forEach(function(x){x.name=fixTxt(x.name);x.desc=fixTxt(
  if(D.settings.decor==='decor_of_sulusharlar')D.settings.decor='';}
 function heroPh(){var el=$('#sky');if(!el||el.querySelector('.show'))return;var ph=D.hero.photos||[],def=(window.SS_PICS||{}).hero||[];
  var a=[ph[0]||def[0],ph[1]||def[1]].filter(Boolean);if(a.length<2)return;var n=0,box=document.createElement('div');box.className='show';
- box.innerHTML=a.map(function(u,i){return '<div class="ph p'+(i+1)+'"><img src="'+esc(u)+'" alt="'+(i?'Шары на выписку':'Связка воздушных шаров')+' — Sulu Sharlar" referrerpolicy="no-referrer"></div>';}).join('');
+ box.innerHTML=a.map(function(u,i){return '<div class="ph p'+(i+1)+'"><img'+(i?'':' fetchpriority="high"')+' src="'+esc(u)+'" alt="'+(i?'Шары на выписку':'Связка воздушных шаров')+' — Sulu Sharlar" referrerpolicy="no-referrer"></div>';}).join('');
  box.querySelectorAll('img').forEach(function(im){im.onload=function(){if(++n===2)el.classList.add('has-ph');};im.onerror=function(){box.remove();el.classList.remove('has-ph');};});
  el.insertBefore(box,el.firstChild);}
 function fill(){prep();heroPh();var s=D.settings,sc=D.sections||{};
@@ -542,7 +542,7 @@ function gs(x){return x.grps&&x.grps.length?x.grps:[x.grp];}
 function inG(x,g){return g==='all'||gs(x).indexOf(g)>=0;}
 function gobj(id){for(var i=0;i<D.groups.length;i++)if(D.groups[i].id===id)return D.groups[i];return null;}
 function renderCats(){var used={};
- $('#catTiles').innerHTML=D.groups.map(function(g,gi){var its=D.items.filter(function(x){return x.on&&inG(x,g.id);}),u=g.img||'';
+ $('#catTiles').innerHTML=D.groups.map(function(g,gi){var its=D.items.filter(function(x){return x.on&&inG(x,g.id);}),u=g.img||((window.SS_PICS||{}).groups||{})[g.id]||'';
   if(!u)for(var k=0;k<its.length;k++)if(its[k].img&&!used[its[k].img]){u=its[k].img;break;}
   if(u)used[u]=1;var col=g.colors&&g.colors.length?g.colors:['#f6c9d4','#ffffff','#d9b26b'];
   return '<button type="button" class="ct rv" data-g="'+esc(g.id)+'" data-jump="1" style="background:linear-gradient(160deg,'+shade(col[0],.55)+','+shade(col[1]||col[0],.75)+')">'+
