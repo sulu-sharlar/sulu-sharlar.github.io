@@ -141,6 +141,9 @@ body.dark .promo{background:var(--card)!important}
 .panel h3{font-size:32px;line-height:1.1;margin-bottom:10px;max-width:72%;position:relative}.panel p,.panel .btns{position:relative}
 .panel p{opacity:.85;margin-bottom:22px;max-width:420px}
 .panel .art{position:absolute;right:16px;top:-6px;width:150px;opacity:.95}
+.cph{display:flex;gap:10px;overflow-x:auto;margin:-10px -10px 22px;padding:10px;position:relative;scrollbar-width:none;-webkit-overflow-scrolling:touch}.cph::-webkit-scrollbar{display:none}
+.cph img{height:150px;width:auto;border-radius:16px;flex:none;box-shadow:0 10px 26px rgba(0,0,0,.28);background:#4a2a38}
+.panel.b.hasph{justify-content:flex-start}.panel.b.hasph .art{display:none}
 /* reviews */
 .rates{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
 .rate{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:8px}
@@ -413,7 +416,7 @@ footer .logo b{color:#f7c8d4}
 
 <section id="decor"><div class="wrap split">
  <div class="panel a rv"><div class="art" id="artA"></div><h3>Фотозоны и оформление праздников</h3><p>Дни рождения, тои, юбилеи, выписки и корпоративы. Покажем примеры и соберём фотозону под ваш стиль.</p><div class="btns"><a class="btn ghost sm" id="decorIg" href="#" target="_blank" rel="noopener">📷 Смотреть работы</a><a class="btn wa sm" id="decorWa" href="#" target="_blank" rel="noopener">Обсудить оформление</a></div></div>
- <div class="panel b rv" id="courseBox"><div class="art" id="artB"></div><h3 id="cTitle">Авторский курс «Шар-бизнес с нуля»</h3><p id="cText">Научим собирать связки и фотозоны, работать с гелием и находить клиентов.</p><div class="btns"><a class="btn pri sm" id="courseWa" href="#" target="_blank" rel="noopener">Узнать про обучение</a></div></div>
+ <div class="panel b rv" id="courseBox"><div class="art" id="artB"></div><div class="cph" id="cPh" hidden></div><h3 id="cTitle">Авторский курс «Шар-бизнес с нуля»</h3><p id="cText">Научим собирать связки и фотозоны, работать с гелием и находить клиентов.</p><div class="btns"><a class="btn pri sm" id="courseWa" href="#" target="_blank" rel="noopener">Узнать про обучение</a></div></div>
 </div></section>
 
 <section id="reviews" style="background:var(--bg2)"><div class="wrap">
@@ -474,7 +477,7 @@ footer .logo b{color:#f7c8d4}
 <button class="cbar" id="cbar" type="button" aria-label="Оформить заказ"><span><small id="cbarN">1 набор</small><b id="cbarT">0 ₸</b></span><span class="go">Оформить заказ →</span></button>
 <div class="toast" id="toast"></div>
 
-<script src="js/pics.js?v=5"></script>
+<script src="js/pics.js?v=20261209"></script>
 <script src="js/store.js?v=5"></script>
 <script>
 (function(){
@@ -536,7 +539,7 @@ function fill(){prep();heroPh();var s=D.settings,sc=D.sections||{};
  $('#gisLink').href=s.gis;$('#mapLink').href=s.gis;$('#fGis').href=s.gis;
  if(D.hero.title){var t=D.hero.title.split(' ');var last=t.splice(-2).join(' ');$('#hTitle').innerHTML=esc(t.join(' '))+' <span class="script">'+esc(last)+'</span>';}
  if(D.hero.sub)$('#hSub').textContent=D.hero.sub;
- $('#courseBox').hidden=!D.course.on;$('#cTitle').textContent=D.course.title||'';$('#cText').textContent=D.course.text||'';
+ $('#courseBox').hidden=!D.course.on;var cph=(D.course.photos||[]).filter(Boolean),cb=$('#cPh');cb.hidden=!cph.length;$('#courseBox').classList.toggle('hasph',!!cph.length);cb.innerHTML=cph.map(function(u){return '<img src="'+esc(u)+'" alt="Обучение Sulu Sharlar" loading="lazy" onerror="this.remove()">';}).join('');$('#cTitle').textContent=D.course.title||'';$('#cText').textContent=D.course.text||'';
  $('#yr').textContent=new Date().getFullYear();
  $('#marqBox').hidden=!sc.marq;$('#whyBox').hidden=!sc.why;$('#decor').hidden=!sc.decor;$('#reviews').hidden=!sc.reviews;
  $('#dDel').textContent=s.delivery||'';$('#dPick').textContent=(s.address||'')+(s.city?', '+s.city:'')+'. Заберите заказ сами — подготовим к нужному времени.';

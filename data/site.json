@@ -1,5 +1,5 @@
 {
-  "rev": 3,
+  "rev": 4,
   "settings": {
     "name": "Sulu Sharlar",
     "wa": "77770257400",
@@ -21,40 +21,88 @@
     "on": true,
     "items": [
       {
-        "tag": "Скидка",
-        "title": "Набор «Гендер пати»",
-        "text": "Шары, мольберт-оформление, табличка для голосования гостей. Всё для гендер-пати.",
-        "price": 28000,
-        "old": 37000
+        "tag": "Акция",
+        "title": "Баблс «Happy Birthday» и связка шаров",
+        "text": "Набор недели по акционной цене.",
+        "price": 10500,
+        "old": 0,
+        "img": "img/sets/promo-01.webp"
       },
       {
         "tag": "Акция",
-        "title": "Набор на выписку",
-        "text": "Шар-баблс с надписью и связка шаров в нежных тонах — встречаем малыша красиво.",
-        "price": 12500,
-        "old": 0
+        "title": "Шары на потолок, баблс с надписью и сердце",
+        "text": "Набор недели по акционной цене.",
+        "price": 25500,
+        "old": 0,
+        "img": "img/sets/promo-02.webp"
       },
       {
-        "tag": "Хит",
-        "title": "Фотозоны — всё по 10 000 ₸",
-        "text": "Готовые фотозоны из шаров на день рождения, выписку и праздник дома.",
-        "price": 10000,
-        "old": 0
+        "tag": "Акция",
+        "title": "Стойки: зайка, звезда и цифра",
+        "text": "Набор недели по акционной цене.",
+        "price": 11000,
+        "old": 0,
+        "img": "img/sets/promo-03.webp"
+      },
+      {
+        "tag": "Акция",
+        "title": "Шары на выписку с лошадкой и мишкой",
+        "text": "Набор недели по акционной цене.",
+        "price": 15000,
+        "old": 0,
+        "img": "img/sets/promo-04.webp"
+      },
+      {
+        "tag": "Акция",
+        "title": "Баблс с именем и связка синих шаров",
+        "text": "Набор недели по акционной цене.",
+        "price": 12500,
+        "old": 0,
+        "img": "img/sets/promo-05.webp"
+      },
+      {
+        "tag": "Акция",
+        "title": "Цифра на стойке и связка шаров",
+        "text": "Набор недели по акционной цене.",
+        "price": 9500,
+        "old": 0,
+        "img": "img/sets/promo-06.webp"
+      },
+      {
+        "tag": "Акция",
+        "title": "Баблс «Добро пожаловать» и связка шаров",
+        "text": "Набор недели по акционной цене.",
+        "price": 12500,
+        "old": 0,
+        "img": "img/sets/promo-07.webp"
+      },
+      {
+        "tag": "Акция",
+        "title": "Баблс «Welcome Home» и связка шаров",
+        "text": "Набор недели по акционной цене.",
+        "price": 12500,
+        "old": 0,
+        "img": "img/sets/promo-08.webp"
+      },
+      {
+        "tag": "Акция",
+        "title": "Цифра и фигура героя на стойках",
+        "text": "Набор недели по акционной цене.",
+        "price": 5500,
+        "old": 0,
+        "img": "img/sets/promo-09.webp"
+      },
+      {
+        "tag": "Акция",
+        "title": "Баблс с надписью, сердца и связка шаров",
+        "text": "Набор недели по акционной цене.",
+        "price": 14800,
+        "old": 0,
+        "img": "img/sets/promo-10.webp"
       }
     ]
   },
   "groups": [
-    {
-      "id": "vyp_boy",
-      "name": "Выписка мальчика",
-      "icon": "💙",
-      "sub": "Встречаем сыночка из роддома",
-      "colors": [
-        "#a9c9e8",
-        "#ffffff",
-        "#d9b26b"
-      ]
-    },
     {
       "id": "vyp_girl",
       "name": "Выписка девочки",
@@ -64,40 +112,20 @@
         "#f6c9d4",
         "#ffffff",
         "#e8b4a0"
-      ]
+      ],
+      "img": "img/sets/vyp_girl-01.webp"
     },
     {
-      "id": "women",
-      "name": "Для женщин",
-      "icon": "💐",
-      "sub": "Мамам, любимым, подругам",
+      "id": "vyp_boy",
+      "name": "Выписка мальчика",
+      "icon": "💙",
+      "sub": "Встречаем сыночка из роддома",
       "colors": [
-        "#e8899f",
+        "#a9c9e8",
         "#ffffff",
         "#d9b26b"
-      ]
-    },
-    {
-      "id": "men",
-      "name": "Для мужчин",
-      "icon": "👔",
-      "sub": "Папам, мужьям, коллегам",
-      "colors": [
-        "#2f3e5c",
-        "#c0c7d1",
-        "#d9b26b"
-      ]
-    },
-    {
-      "id": "boys",
-      "name": "Для мальчиков",
-      "icon": "👦",
-      "sub": "День рождения мальчика",
-      "colors": [
-        "#7fb0e0",
-        "#ffffff",
-        "#f5d58a"
-      ]
+      ],
+      "img": "img/sets/vyp_boy-01.webp"
     },
     {
       "id": "girls",
@@ -108,18 +136,68 @@
         "#f3b6c8",
         "#ffffff",
         "#c9a3e0"
-      ]
+      ],
+      "img": "img/sets/girls-01.webp"
     },
     {
-      "id": "decor",
-      "name": "Оформление",
-      "icon": "✨",
-      "sub": "Фотозоны, арки, праздники",
+      "id": "boys",
+      "name": "Для мальчиков",
+      "icon": "👦",
+      "sub": "День рождения мальчика",
       "colors": [
-        "#d9b26b",
+        "#7fb0e0",
         "#ffffff",
-        "#f3b6c8"
-      ]
+        "#f5d58a"
+      ],
+      "img": "img/sets/boys-01.webp"
+    },
+    {
+      "id": "young",
+      "name": "Для девушек",
+      "icon": "🌸",
+      "sub": "Подругам, сёстрам, любимым",
+      "colors": [
+        "#f7c8d4",
+        "#ffffff",
+        "#e8b4a0"
+      ],
+      "img": "img/sets/young-01.webp"
+    },
+    {
+      "id": "women",
+      "name": "Для женщин",
+      "icon": "💐",
+      "sub": "Мамам, бабушкам, коллегам",
+      "colors": [
+        "#e8899f",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "img": "img/sets/women-01.webp"
+    },
+    {
+      "id": "men",
+      "name": "Для мужчин",
+      "icon": "👔",
+      "sub": "Папам, мужьям, коллегам",
+      "colors": [
+        "#2f3e5c",
+        "#c0c7d1",
+        "#d9b26b"
+      ],
+      "img": "img/sets/men-01.webp"
+    },
+    {
+      "id": "ceiling",
+      "name": "Дефоминовые наборы",
+      "icon": "🎈",
+      "sub": "Шары на потолок с фигурками и цифрой",
+      "colors": [
+        "#f5d58a",
+        "#ffffff",
+        "#a9c9e8"
+      ],
+      "img": "img/sets/ceiling-01.webp"
     },
     {
       "id": "gender",
@@ -130,243 +208,2114 @@
         "#a9c9e8",
         "#f6c9d4",
         "#ffffff"
-      ]
+      ],
+      "img": "img/sets/gender-01.webp"
+    },
+    {
+      "id": "hen",
+      "name": "Девичник",
+      "icon": "💍",
+      "sub": "Шары на девичник",
+      "colors": [
+        "#f6c9d4",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "img": "img/sets/hen-01.webp"
+    },
+    {
+      "id": "syrga",
+      "name": "Сырға салу",
+      "icon": "💎",
+      "sub": "Шары на сырға салу",
+      "colors": [
+        "#f3b6c8",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "img": "img/sets/syrga-01.webp"
+    },
+    {
+      "id": "stand",
+      "name": "На стойке",
+      "icon": "🎉",
+      "sub": "Композиции из шаров на стойке",
+      "colors": [
+        "#f7c8d4",
+        "#ffffff",
+        "#f5d58a"
+      ],
+      "img": "img/sets/stand-01.webp"
+    },
+    {
+      "id": "easel",
+      "name": "Мольберты",
+      "icon": "🖼",
+      "sub": "Фотозоны на мольберте — все по 10 000 ₸",
+      "colors": [
+        "#d9b26b",
+        "#ffffff",
+        "#f3b6c8"
+      ],
+      "img": "img/sets/easel-01.webp"
     }
   ],
   "items": [
     {
-      "id": "v1",
+      "id": "vyp_girl1",
       "grp": "vyp_girl",
-      "name": "Выписка «Нежность»",
-      "desc": "Шар-баблс с именем малыша, связка шаров в пудровых тонах",
-      "price": 12500,
+      "grps": [
+        "vyp_girl"
+      ],
+      "name": "Выписка девочки №1",
+      "desc": "18 шаров с бантиками, гигант с бантиками",
+      "price": 24500,
       "colors": [
         "#f6c9d4",
         "#ffffff",
         "#e8b4a0"
       ],
       "on": true,
-      "grps": [
-        "vyp_girl"
-      ]
+      "img": "img/sets/vyp_girl-01.webp"
     },
     {
-      "id": "v2",
+      "id": "vyp_girl2",
+      "grp": "vyp_girl",
+      "grps": [
+        "vyp_girl"
+      ],
+      "name": "Выписка девочки №2",
+      "desc": "8 шаров с бантиками, 3 шара с конфетти, фигурка, гигант с бантиками",
+      "price": 22500,
+      "colors": [
+        "#f6c9d4",
+        "#ffffff",
+        "#e8b4a0"
+      ],
+      "on": true,
+      "img": "img/sets/vyp_girl-02.webp"
+    },
+    {
+      "id": "vyp_girl3",
+      "grp": "vyp_girl",
+      "grps": [
+        "vyp_girl"
+      ],
+      "name": "Выписка девочки №3",
+      "desc": "7 шаров на потолок, 10 шаров с бантиками, фигурка, гигант с бантиками",
+      "price": 28600,
+      "colors": [
+        "#f6c9d4",
+        "#ffffff",
+        "#e8b4a0"
+      ],
+      "on": true,
+      "img": "img/sets/vyp_girl-03.webp"
+    },
+    {
+      "id": "vyp_girl4",
+      "grp": "vyp_girl",
+      "grps": [
+        "vyp_girl"
+      ],
+      "name": "Выписка девочки №4",
+      "desc": "7 шаров на потолок, 8 однотонных и 2 хромовых шара, фигурка, стеклянный гигант, 10 шаров на пол",
+      "price": 26500,
+      "colors": [
+        "#f6c9d4",
+        "#ffffff",
+        "#e8b4a0"
+      ],
+      "on": true,
+      "img": "img/sets/vyp_girl-04.webp"
+    },
+    {
+      "id": "vyp_girl5",
+      "grp": "vyp_girl",
+      "grps": [
+        "vyp_girl"
+      ],
+      "name": "Выписка девочки №5",
+      "desc": "8 шаров на потолок, 10 шаров с бантиками, фигурка, стеклянный гигант",
+      "price": 29500,
+      "colors": [
+        "#f6c9d4",
+        "#ffffff",
+        "#e8b4a0"
+      ],
+      "on": true,
+      "img": "img/sets/vyp_girl-05.webp"
+    },
+    {
+      "id": "vyp_girl6",
+      "grp": "vyp_girl",
+      "grps": [
+        "vyp_girl"
+      ],
+      "name": "Выписка девочки №6",
+      "desc": "10 шаров с дождиком, 10 однотонных шаров, сердечко, стеклянный гигант",
+      "price": 26000,
+      "colors": [
+        "#f6c9d4",
+        "#ffffff",
+        "#e8b4a0"
+      ],
+      "on": true,
+      "img": "img/sets/vyp_girl-06.webp"
+    },
+    {
+      "id": "vyp_girl7",
+      "grp": "vyp_girl",
+      "grps": [
+        "vyp_girl"
+      ],
+      "name": "Выписка девочки №7",
+      "desc": "6 однотонных и 4 хромовых шара, 2 сердечка, баблс с шарами внутри",
+      "price": 19000,
+      "colors": [
+        "#f6c9d4",
+        "#ffffff",
+        "#e8b4a0"
+      ],
+      "on": true,
+      "img": "img/sets/vyp_girl-07.webp"
+    },
+    {
+      "id": "vyp_girl8",
+      "grp": "vyp_girl",
+      "grps": [
+        "vyp_girl"
+      ],
+      "name": "Выписка девочки №8",
+      "desc": "7 однотонных шаров, 3 шара с конфетти, гигант с пенопластом",
+      "price": 16500,
+      "colors": [
+        "#f6c9d4",
+        "#ffffff",
+        "#e8b4a0"
+      ],
+      "on": true,
+      "img": "img/sets/vyp_girl-08.webp"
+    },
+    {
+      "id": "vyp_girl9",
+      "grp": "vyp_girl",
+      "grps": [
+        "vyp_girl"
+      ],
+      "name": "Выписка девочки №9",
+      "desc": "7 шаров с бантиками, 3 шара с конфетти, фигурка, гигант с бантиками",
+      "price": 22500,
+      "colors": [
+        "#f6c9d4",
+        "#ffffff",
+        "#e8b4a0"
+      ],
+      "on": true,
+      "img": "img/sets/vyp_girl-09.webp"
+    },
+    {
+      "id": "vyp_girl10",
+      "grp": "vyp_girl",
+      "grps": [
+        "vyp_girl"
+      ],
+      "name": "Выписка девочки №10",
+      "desc": "4 однотонных шара, 3 шара с конфетти, фигурка, баблс с шарами внутри",
+      "price": 18500,
+      "colors": [
+        "#f6c9d4",
+        "#ffffff",
+        "#e8b4a0"
+      ],
+      "on": true,
+      "img": "img/sets/vyp_girl-10.webp"
+    },
+    {
+      "id": "vyp_boy1",
       "grp": "vyp_boy",
-      "name": "Выписка «Мальчик»",
-      "desc": "Голубые и белые шары, фольгированная звезда, надпись «Welcome home»",
-      "price": 15000,
+      "grps": [
+        "vyp_boy"
+      ],
+      "name": "Выписка мальчика №1",
+      "desc": "6 однотонных и 2 хромовых шара, 2 шара с конфетти, 3 фигурки",
+      "price": 18000,
       "colors": [
         "#a9c9e8",
         "#ffffff",
-        "#d9c08c"
-      ],
-      "on": true,
-      "grps": [
-        "vyp_boy"
-      ]
-    },
-    {
-      "id": "v3",
-      "grp": "vyp_girl",
-      "name": "Выписка «Принцесса»",
-      "desc": "Большой набор: баблс, сердца, связки шаров в машину и домой",
-      "price": 30000,
-      "colors": [
-        "#f3b6c8",
-        "#fbe3ea",
         "#d9b26b"
       ],
       "on": true,
-      "grps": [
-        "vyp_girl"
-      ]
+      "img": "img/sets/vyp_boy-01.webp"
     },
     {
-      "id": "b1",
-      "grp": "women",
-      "name": "Связка «Классика»",
-      "desc": "Шары с гелием в выбранных цветах, ленты, грузик",
-      "price": 8500,
-      "colors": [
-        "#f7d1dc",
-        "#cfa86a",
-        "#ffffff"
+      "id": "vyp_boy2",
+      "grp": "vyp_boy",
+      "grps": [
+        "vyp_boy"
       ],
-      "on": true,
-      "grps": [
-        "women"
-      ]
-    },
-    {
-      "id": "b2",
-      "grp": "boys",
-      "name": "Цифра + связка",
-      "desc": "Фольгированная цифра и связка шаров в стиле праздника",
-      "price": 15000,
+      "name": "Выписка мальчика №2",
+      "desc": "4 однотонных шара, шар с конфетти, гигант с пенопластом",
+      "price": 13500,
       "colors": [
-        "#d8c4f0",
-        "#f6e3a1",
-        "#bfe3d6"
-      ],
-      "on": true,
-      "grps": [
-        "boys",
-        "girls",
-        "men"
-      ]
-    },
-    {
-      "id": "b3",
-      "grp": "women",
-      "name": "Шары под потолок",
-      "desc": "Облако шаров под потолок, ленты — праздник с порога",
-      "price": 15800,
-      "colors": [
-        "#f4c2c2",
-        "#e9e4f7",
-        "#ffffff"
-      ],
-      "on": true,
-      "grps": [
-        "women",
-        "girls"
-      ]
-    },
-    {
-      "id": "l1",
-      "grp": "women",
-      "name": "Красные сердца",
-      "desc": "Фольгированные сердца и латексные шары с бантами",
-      "price": 16000,
-      "colors": [
-        "#e0313f",
+        "#a9c9e8",
         "#ffffff",
-        "#b3001b"
+        "#d9b26b"
       ],
       "on": true,
-      "grps": [
-        "women"
-      ]
+      "img": "img/sets/vyp_boy-02.webp"
     },
     {
-      "id": "l2",
-      "grp": "women",
-      "name": "«I love you»",
-      "desc": "Шар с надписью, сердца и связка в красно-белых тонах",
-      "price": 17000,
-      "colors": [
-        "#e63946",
-        "#f1faee",
-        "#c9184a"
+      "id": "vyp_boy3",
+      "grp": "vyp_boy",
+      "grps": [
+        "vyp_boy"
       ],
-      "on": true,
-      "grps": [
-        "women",
-        "men"
-      ]
-    },
-    {
-      "id": "l3",
-      "grp": "women",
-      "name": "Большое признание",
-      "desc": "Много сердец и шаров с гелием — для предложения и годовщины",
-      "price": 18000,
+      "name": "Выписка мальчика №3",
+      "desc": "5 однотонных шаров и 5 шаров с конфетти с дождиком, 4 однотонных шара, шар с конфетти, сердечко, стеклянный гигант",
+      "price": 22500,
       "colors": [
-        "#d62839",
-        "#f7c6c7",
-        "#ffffff"
-      ],
-      "on": true,
-      "grps": [
-        "women"
-      ]
-    },
-    {
-      "id": "g1",
-      "grp": "gender",
-      "name": "Гендер пати — набор",
-      "desc": "Шары, мольберт, табличка для голосования «Boy or Girl»",
-      "price": 28000,
-      "colors": [
-        "#f2ddb6",
+        "#a9c9e8",
         "#ffffff",
-        "#d4af37"
+        "#d9b26b"
       ],
       "on": true,
-      "grps": [
-        "gender"
-      ]
+      "img": "img/sets/vyp_boy-03.webp"
     },
     {
-      "id": "g2",
-      "grp": "gender",
-      "name": "Шар-сюрприз",
-      "desc": "Большой чёрный шар с конфетти цвета пола малыша внутри",
-      "price": 12000,
-      "colors": [
-        "#222222",
-        "#f6b8c8",
-        "#9ec5e8"
+      "id": "vyp_boy4",
+      "grp": "vyp_boy",
+      "grps": [
+        "vyp_boy"
       ],
-      "on": true,
-      "grps": [
-        "gender"
-      ]
-    },
-    {
-      "id": "p1",
-      "grp": "decor",
-      "name": "Фотозона «Мини»",
-      "desc": "Гирлянда из шаров и надпись — для праздника дома",
-      "price": 10000,
-      "colors": [
-        "#f8cdd8",
-        "#efe3cf",
-        "#ffffff"
-      ],
-      "on": true,
-      "grps": [
-        "decor"
-      ]
-    },
-    {
-      "id": "p2",
-      "grp": "decor",
-      "name": "Фотозона на день рождения",
-      "desc": "Арка из шаров, цифра, оформление в стиле праздника",
+      "name": "Выписка мальчика №4",
+      "desc": "12 однотонных шаров, 4 шара с конфетти, фигурка, гигант с пенопластом",
       "price": 25000,
       "colors": [
-        "#c3d9f2",
+        "#a9c9e8",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/vyp_boy-04.webp"
+    },
+    {
+      "id": "vyp_boy5",
+      "grp": "vyp_boy",
+      "grps": [
+        "vyp_boy"
+      ],
+      "name": "Выписка мальчика №5",
+      "desc": "7 однотонных и 3 хромовых шара, фигурка",
+      "price": 11500,
+      "colors": [
+        "#a9c9e8",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/vyp_boy-05.webp"
+    },
+    {
+      "id": "vyp_boy6",
+      "grp": "vyp_boy",
+      "grps": [
+        "vyp_boy"
+      ],
+      "name": "Выписка мальчика №6",
+      "desc": "8 шаров на потолок, 4 однотонных и 2 хромовых шара, стеклянный гигант",
+      "price": 20500,
+      "colors": [
+        "#a9c9e8",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/vyp_boy-06.webp"
+    },
+    {
+      "id": "vyp_boy7",
+      "grp": "vyp_boy",
+      "grps": [
+        "vyp_boy"
+      ],
+      "name": "Выписка мальчика №7",
+      "desc": "5 однотонных и 3 хромовых шара, гигант с конфетти",
+      "price": 15500,
+      "colors": [
+        "#a9c9e8",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/vyp_boy-07.webp"
+    },
+    {
+      "id": "vyp_boy8",
+      "grp": "vyp_boy",
+      "grps": [
+        "vyp_boy"
+      ],
+      "name": "Выписка мальчика №8",
+      "desc": "6 шаров с бантиками, фигурка, гигант с бантиками",
+      "price": 20000,
+      "colors": [
+        "#a9c9e8",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/vyp_boy-08.webp"
+    },
+    {
+      "id": "vyp_boy9",
+      "grp": "vyp_boy",
+      "grps": [
+        "vyp_boy"
+      ],
+      "name": "Выписка мальчика №9",
+      "desc": "2 хромовых шара, 2 шара с конфетти, 3 однотонных шара, гигант с конфетти",
+      "price": 14600,
+      "colors": [
+        "#a9c9e8",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/vyp_boy-09.webp"
+    },
+    {
+      "id": "vyp_boy10",
+      "grp": "vyp_boy",
+      "grps": [
+        "vyp_boy"
+      ],
+      "name": "Выписка мальчика №10",
+      "desc": "7 однотонных шаров, 3 шара с конфетти, стеклянный гигант",
+      "price": 16500,
+      "colors": [
+        "#a9c9e8",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/vyp_boy-10.webp"
+    },
+    {
+      "id": "girls1",
+      "grp": "girls",
+      "grps": [
+        "girls"
+      ],
+      "name": "Для девочек №1",
+      "desc": "5 однотонных шаров, цифра, фигурка, сердечко с надписью",
+      "price": 14000,
+      "colors": [
+        "#f3b6c8",
+        "#ffffff",
+        "#c9a3e0"
+      ],
+      "on": true,
+      "img": "img/sets/girls-01.webp"
+    },
+    {
+      "id": "girls2",
+      "grp": "girls",
+      "grps": [
+        "girls"
+      ],
+      "name": "Для девочек №2",
+      "desc": "2 хромовых шара, 2 шара с конфетти, 4 однотонных шара, фигурка",
+      "price": 9900,
+      "colors": [
+        "#f3b6c8",
+        "#ffffff",
+        "#c9a3e0"
+      ],
+      "on": true,
+      "img": "img/sets/girls-02.webp"
+    },
+    {
+      "id": "girls3",
+      "grp": "girls",
+      "grps": [
+        "girls"
+      ],
+      "name": "Для девочек №3",
+      "desc": "8 стеклянных шаров с бантиками",
+      "price": 8000,
+      "colors": [
+        "#f3b6c8",
+        "#ffffff",
+        "#c9a3e0"
+      ],
+      "on": true,
+      "img": "img/sets/girls-03.webp"
+    },
+    {
+      "id": "girls4",
+      "grp": "girls",
+      "grps": [
+        "girls"
+      ],
+      "name": "Для девочек №4",
+      "desc": "7 однотонных шаров с бантиками, фигурка",
+      "price": 10100,
+      "colors": [
+        "#f3b6c8",
+        "#ffffff",
+        "#c9a3e0"
+      ],
+      "on": true,
+      "img": "img/sets/girls-04.webp"
+    },
+    {
+      "id": "girls5",
+      "grp": "girls",
+      "grps": [
+        "girls"
+      ],
+      "name": "Для девочек №5",
+      "desc": "4 однотонных шара, 2 хромовых шара, фигурка, цифра",
+      "price": 12500,
+      "colors": [
+        "#f3b6c8",
+        "#ffffff",
+        "#c9a3e0"
+      ],
+      "on": true,
+      "img": "img/sets/girls-05.webp"
+    },
+    {
+      "id": "girls6",
+      "grp": "girls",
+      "grps": [
+        "girls"
+      ],
+      "name": "Для девочек №6",
+      "desc": "5 стеклянных шаров, сердечко, цифра с бантиками, фигурка на стойке",
+      "price": 13000,
+      "colors": [
+        "#f3b6c8",
+        "#ffffff",
+        "#c9a3e0"
+      ],
+      "on": true,
+      "img": "img/sets/girls-06.webp"
+    },
+    {
+      "id": "girls7",
+      "grp": "girls",
+      "grps": [
+        "girls"
+      ],
+      "name": "Для девочек №7",
+      "desc": "7 однотонных шаров, цифра",
+      "price": 8200,
+      "colors": [
+        "#f3b6c8",
+        "#ffffff",
+        "#c9a3e0"
+      ],
+      "on": true,
+      "img": "img/sets/girls-07.webp"
+    },
+    {
+      "id": "girls8",
+      "grp": "girls",
+      "grps": [
+        "girls"
+      ],
+      "name": "Для девочек №8",
+      "desc": "5 однотонных шаров, цифра с бантиками, фигурка",
+      "price": 12000,
+      "colors": [
+        "#f3b6c8",
+        "#ffffff",
+        "#c9a3e0"
+      ],
+      "on": true,
+      "img": "img/sets/girls-08.webp"
+    },
+    {
+      "id": "girls9",
+      "grp": "girls",
+      "grps": [
+        "girls"
+      ],
+      "name": "Для девочек №9",
+      "desc": "6 однотонных шаров, фигурка",
+      "price": 8100,
+      "colors": [
+        "#f3b6c8",
+        "#ffffff",
+        "#c9a3e0"
+      ],
+      "on": true,
+      "img": "img/sets/girls-09.webp"
+    },
+    {
+      "id": "girls10",
+      "grp": "girls",
+      "grps": [
+        "girls"
+      ],
+      "name": "Для девочек №10",
+      "desc": "12 однотонных шаров, стеклянный гигант с помпонами",
+      "price": 18300,
+      "colors": [
+        "#f3b6c8",
+        "#ffffff",
+        "#c9a3e0"
+      ],
+      "on": true,
+      "img": "img/sets/girls-10.webp"
+    },
+    {
+      "id": "girls11",
+      "grp": "girls",
+      "grps": [
+        "girls"
+      ],
+      "name": "Для девочек №11",
+      "desc": "8 стеклянных шаров, фигурка, цифра",
+      "price": 15400,
+      "colors": [
+        "#f3b6c8",
+        "#ffffff",
+        "#c9a3e0"
+      ],
+      "on": true,
+      "img": "img/sets/girls-11.webp"
+    },
+    {
+      "id": "girls12",
+      "grp": "girls",
+      "grps": [
+        "girls"
+      ],
+      "name": "Для девочек №12",
+      "desc": "8 однотонных шаров, фигурка",
+      "price": 9800,
+      "colors": [
+        "#f3b6c8",
+        "#ffffff",
+        "#c9a3e0"
+      ],
+      "on": true,
+      "img": "img/sets/girls-12.webp"
+    },
+    {
+      "id": "boys1",
+      "grp": "boys",
+      "grps": [
+        "boys"
+      ],
+      "name": "Для мальчиков №1",
+      "desc": "3 однотонных шара, хромовый шар, фигурка",
+      "price": 6500,
+      "colors": [
+        "#7fb0e0",
+        "#ffffff",
+        "#f5d58a"
+      ],
+      "on": true,
+      "img": "img/sets/boys-01.webp"
+    },
+    {
+      "id": "boys2",
+      "grp": "boys",
+      "grps": [
+        "boys"
+      ],
+      "name": "Для мальчиков №2",
+      "desc": "2 хромовых шара, 3 однотонных шара, цифра",
+      "price": 7500,
+      "colors": [
+        "#7fb0e0",
+        "#ffffff",
+        "#f5d58a"
+      ],
+      "on": true,
+      "img": "img/sets/boys-02.webp"
+    },
+    {
+      "id": "boys3",
+      "grp": "boys",
+      "grps": [
+        "boys"
+      ],
+      "name": "Для мальчиков №3",
+      "desc": "3 хромовых шара, 2 однотонных шара, цифра, фигурка",
+      "price": 11800,
+      "colors": [
+        "#7fb0e0",
+        "#ffffff",
+        "#f5d58a"
+      ],
+      "on": true,
+      "img": "img/sets/boys-03.webp"
+    },
+    {
+      "id": "boys4",
+      "grp": "boys",
+      "grps": [
+        "boys"
+      ],
+      "name": "Для мальчиков №4",
+      "desc": "4 однотонных шара, 2 фигурки, однотонный шар с надписью",
+      "price": 12100,
+      "colors": [
+        "#7fb0e0",
+        "#ffffff",
+        "#f5d58a"
+      ],
+      "on": true,
+      "img": "img/sets/boys-04.webp"
+    },
+    {
+      "id": "boys5",
+      "grp": "boys",
+      "grps": [
+        "boys"
+      ],
+      "name": "Для мальчиков №5",
+      "desc": "6 однотонных шаров, шар с конфетти, фигурка",
+      "price": 9300,
+      "colors": [
+        "#7fb0e0",
+        "#ffffff",
+        "#f5d58a"
+      ],
+      "on": true,
+      "img": "img/sets/boys-05.webp"
+    },
+    {
+      "id": "boys6",
+      "grp": "boys",
+      "grps": [
+        "boys"
+      ],
+      "name": "Для мальчиков №6",
+      "desc": "2 хромовых шара, 2 стеклянных шара, 6 однотонных шаров, стеклянный гигант",
+      "price": 16400,
+      "colors": [
+        "#7fb0e0",
+        "#ffffff",
+        "#f5d58a"
+      ],
+      "on": true,
+      "img": "img/sets/boys-06.webp"
+    },
+    {
+      "id": "boys7",
+      "grp": "boys",
+      "grps": [
+        "boys"
+      ],
+      "name": "Для мальчиков №7",
+      "desc": "8 однотонных шаров, стеклянный гигант",
+      "price": 15800,
+      "colors": [
+        "#7fb0e0",
+        "#ffffff",
+        "#f5d58a"
+      ],
+      "on": true,
+      "img": "img/sets/boys-07.webp"
+    },
+    {
+      "id": "boys8",
+      "grp": "boys",
+      "grps": [
+        "boys"
+      ],
+      "name": "Для мальчиков №8",
+      "desc": "Фигурка, 8 однотонных шаров",
+      "price": 8500,
+      "colors": [
+        "#7fb0e0",
+        "#ffffff",
+        "#f5d58a"
+      ],
+      "on": true,
+      "img": "img/sets/boys-08.webp"
+    },
+    {
+      "id": "young1",
+      "grp": "young",
+      "grps": [
+        "young"
+      ],
+      "name": "Для девушек №1",
+      "desc": "10 сердечек, большое сердце, фигурка",
+      "price": 27000,
+      "colors": [
+        "#f7c8d4",
+        "#ffffff",
+        "#e8b4a0"
+      ],
+      "on": true,
+      "img": "img/sets/young-01.webp"
+    },
+    {
+      "id": "young2",
+      "grp": "young",
+      "grps": [
+        "young"
+      ],
+      "name": "Для девушек №2",
+      "desc": "20 шаров на потолок, 15 сердечек, 2 баблс, стеклянный гигант",
+      "price": 65500,
+      "colors": [
+        "#f7c8d4",
+        "#ffffff",
+        "#e8b4a0"
+      ],
+      "on": true,
+      "img": "img/sets/young-02.webp"
+    },
+    {
+      "id": "young3",
+      "grp": "young",
+      "grps": [
+        "young"
+      ],
+      "name": "Для девушек №3",
+      "desc": "9 шаров на потолок, 4 однотонных шара, сердечко, 2 мини-баблс, гигант с бантиками",
+      "price": 27000,
+      "colors": [
+        "#f7c8d4",
+        "#ffffff",
+        "#e8b4a0"
+      ],
+      "on": true,
+      "img": "img/sets/young-03.webp"
+    },
+    {
+      "id": "young4",
+      "grp": "young",
+      "grps": [
+        "young"
+      ],
+      "name": "Для девушек №4",
+      "desc": "10 сердечек, 2 цифры, баблс с бантиками",
+      "price": 31000,
+      "colors": [
+        "#f7c8d4",
+        "#ffffff",
+        "#e8b4a0"
+      ],
+      "on": true,
+      "img": "img/sets/young-04.webp"
+    },
+    {
+      "id": "young5",
+      "grp": "young",
+      "grps": [
+        "young"
+      ],
+      "name": "Для девушек №5",
+      "desc": "2 хромовых шара, 2 шара с конфетти, 2 однотонных шара, звезда, сердечко с надписью, 2 цифры",
+      "price": 15100,
+      "colors": [
+        "#f7c8d4",
+        "#ffffff",
+        "#e8b4a0"
+      ],
+      "on": true,
+      "img": "img/sets/young-05.webp"
+    },
+    {
+      "id": "young6",
+      "grp": "young",
+      "grps": [
+        "young"
+      ],
+      "name": "Для девушек №6",
+      "desc": "18 шаров на потолок, 2 цифры",
+      "price": 18800,
+      "colors": [
+        "#f7c8d4",
+        "#ffffff",
+        "#e8b4a0"
+      ],
+      "on": true,
+      "img": "img/sets/young-06.webp"
+    },
+    {
+      "id": "young7",
+      "grp": "young",
+      "grps": [
+        "young"
+      ],
+      "name": "Для девушек №7",
+      "desc": "3 хромовых и 6 однотонных шаров, сердечко, стеклянный гигант",
+      "price": 17000,
+      "colors": [
+        "#f7c8d4",
+        "#ffffff",
+        "#e8b4a0"
+      ],
+      "on": true,
+      "img": "img/sets/young-07.webp"
+    },
+    {
+      "id": "young8",
+      "grp": "young",
+      "grps": [
+        "young"
+      ],
+      "name": "Для девушек №8",
+      "desc": "Гигант-сердце, 7 сердечек",
+      "price": 27100,
+      "colors": [
+        "#f7c8d4",
+        "#ffffff",
+        "#e8b4a0"
+      ],
+      "on": true,
+      "img": "img/sets/young-08.webp"
+    },
+    {
+      "id": "young9",
+      "grp": "young",
+      "grps": [
+        "young"
+      ],
+      "name": "Для девушек №9",
+      "desc": "8 сердечек, большое сердце",
+      "price": 20500,
+      "colors": [
+        "#f7c8d4",
+        "#ffffff",
+        "#e8b4a0"
+      ],
+      "on": true,
+      "img": "img/sets/young-09.webp"
+    },
+    {
+      "id": "young10",
+      "grp": "young",
+      "grps": [
+        "young"
+      ],
+      "name": "Для девушек №10",
+      "desc": "9 шаров на потолок, фигурка, сердечко, стеклянный гигант",
+      "price": 32200,
+      "colors": [
+        "#f7c8d4",
+        "#ffffff",
+        "#e8b4a0"
+      ],
+      "on": true,
+      "img": "img/sets/young-10.webp"
+    },
+    {
+      "id": "women1",
+      "grp": "women",
+      "grps": [
+        "women"
+      ],
+      "name": "Для женщин №1",
+      "desc": "8 стеклянных шаров, 2 шара с конфетти, баблс с перьями",
+      "price": 16500,
+      "colors": [
+        "#e8899f",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/women-01.webp"
+    },
+    {
+      "id": "women2",
+      "grp": "women",
+      "grps": [
+        "women"
+      ],
+      "name": "Для женщин №2",
+      "desc": "20 шаров на потолок, 15 сердечек, 2 баблс, стеклянный гигант",
+      "price": 65500,
+      "colors": [
+        "#e8899f",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/women-02.webp"
+    },
+    {
+      "id": "women3",
+      "grp": "women",
+      "grps": [
+        "women"
+      ],
+      "name": "Для женщин №3",
+      "desc": "9 шаров на потолок, 4 однотонных шара, сердечко, 2 мини-баблс, гигант с бантиками",
+      "price": 27000,
+      "colors": [
+        "#e8899f",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/women-03.webp"
+    },
+    {
+      "id": "women4",
+      "grp": "women",
+      "grps": [
+        "women"
+      ],
+      "name": "Для женщин №4",
+      "desc": "17 шаров на потолок, 2 сердечка, стеклянный гигант",
+      "price": 24500,
+      "colors": [
+        "#e8899f",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/women-04.webp"
+    },
+    {
+      "id": "women5",
+      "grp": "women",
+      "grps": [
+        "women"
+      ],
+      "name": "Для женщин №5",
+      "desc": "10 шаров на потолок, сердечко с фото",
+      "price": 18000,
+      "colors": [
+        "#e8899f",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/women-05.webp"
+    },
+    {
+      "id": "women6",
+      "grp": "women",
+      "grps": [
+        "women"
+      ],
+      "name": "Для женщин №6",
+      "desc": "42 звезды, стеклянный гигант",
+      "price": 64600,
+      "colors": [
+        "#e8899f",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/women-06.webp"
+    },
+    {
+      "id": "women7",
+      "grp": "women",
+      "grps": [
+        "women"
+      ],
+      "name": "Для женщин №7",
+      "desc": "10 сердечек, большое сердце, фигурка",
+      "price": 27000,
+      "colors": [
+        "#e8899f",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/women-07.webp"
+    },
+    {
+      "id": "women8",
+      "grp": "women",
+      "grps": [
+        "women"
+      ],
+      "name": "Для женщин №8",
+      "desc": "2 цифры, 10 однотонных шаров, фигурка",
+      "price": 19000,
+      "colors": [
+        "#e8899f",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/women-08.webp"
+    },
+    {
+      "id": "women9",
+      "grp": "women",
+      "grps": [
+        "women"
+      ],
+      "name": "Для женщин №9",
+      "desc": "3 хромовых и 6 однотонных шаров, сердечко, стеклянный гигант",
+      "price": 17000,
+      "colors": [
+        "#e8899f",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/women-09.webp"
+    },
+    {
+      "id": "men1",
+      "grp": "men",
+      "grps": [
+        "men"
+      ],
+      "name": "Для мужчин №1",
+      "desc": "10 хромовых и 10 однотонных шаров, гигант с конфетти",
+      "price": 23000,
+      "colors": [
+        "#2f3e5c",
+        "#c0c7d1",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/men-01.webp"
+    },
+    {
+      "id": "men2",
+      "grp": "men",
+      "grps": [
+        "men"
+      ],
+      "name": "Для мужчин №2",
+      "desc": "2 хромовых шара, 2 шара с конфетти, 5 однотонных шаров, сердечко, гигант с конфетти",
+      "price": 17100,
+      "colors": [
+        "#2f3e5c",
+        "#c0c7d1",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/men-02.webp"
+    },
+    {
+      "id": "men3",
+      "grp": "men",
+      "grps": [
+        "men"
+      ],
+      "name": "Для мужчин №3",
+      "desc": "8 однотонных и 4 хромовых шара, 2 шара с конфетти, баблс с перьями",
+      "price": 19000,
+      "colors": [
+        "#2f3e5c",
+        "#c0c7d1",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/men-03.webp"
+    },
+    {
+      "id": "men4",
+      "grp": "men",
+      "grps": [
+        "men"
+      ],
+      "name": "Для мужчин №4",
+      "desc": "4 хромовых и 3 однотонных шара, 2 шара с конфетти, звезда",
+      "price": 7500,
+      "colors": [
+        "#2f3e5c",
+        "#c0c7d1",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/men-04.webp"
+    },
+    {
+      "id": "men5",
+      "grp": "men",
+      "grps": [
+        "men"
+      ],
+      "name": "Для мужчин №5",
+      "desc": "12 хромовых и 8 однотонных шаров, 2 цифры",
+      "price": 21500,
+      "colors": [
+        "#2f3e5c",
+        "#c0c7d1",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/men-05.webp"
+    },
+    {
+      "id": "men6",
+      "grp": "men",
+      "grps": [
+        "men"
+      ],
+      "name": "Для мужчин №6",
+      "desc": "3 хромовых и 5 однотонных шаров, фигурка",
+      "price": 9500,
+      "colors": [
+        "#2f3e5c",
+        "#c0c7d1",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/men-06.webp"
+    },
+    {
+      "id": "men7",
+      "grp": "men",
+      "grps": [
+        "men"
+      ],
+      "name": "Для мужчин №7",
+      "desc": "15 хромовых шаров, баблс с шарами внутри",
+      "price": 20500,
+      "colors": [
+        "#2f3e5c",
+        "#c0c7d1",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/men-07.webp"
+    },
+    {
+      "id": "men8",
+      "grp": "men",
+      "grps": [
+        "men"
+      ],
+      "name": "Для мужчин №8",
+      "desc": "5 хромовых шаров, 3 шара с конфетти, баблс с шарами внутри",
+      "price": 15600,
+      "colors": [
+        "#2f3e5c",
+        "#c0c7d1",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/men-08.webp"
+    },
+    {
+      "id": "men9",
+      "grp": "men",
+      "grps": [
+        "men"
+      ],
+      "name": "Для мужчин №9",
+      "desc": "Фигурка, 12 однотонных шаров",
+      "price": 11500,
+      "colors": [
+        "#2f3e5c",
+        "#c0c7d1",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/men-09.webp"
+    },
+    {
+      "id": "men10",
+      "grp": "men",
+      "grps": [
+        "men"
+      ],
+      "name": "Для мужчин №10",
+      "desc": "4 однотонных шара, сердечко с надписью",
+      "price": 4500,
+      "colors": [
+        "#2f3e5c",
+        "#c0c7d1",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/men-10.webp"
+    },
+    {
+      "id": "ceiling1",
+      "grp": "ceiling",
+      "grps": [
+        "ceiling"
+      ],
+      "name": "Дефоминовые наборы №1",
+      "desc": "20 шаров, гигант с надписью, фигурка, цифра",
+      "price": 38000,
+      "colors": [
         "#f5d58a",
+        "#ffffff",
+        "#a9c9e8"
+      ],
+      "on": true,
+      "img": "img/sets/ceiling-01.webp"
+    },
+    {
+      "id": "ceiling2",
+      "grp": "ceiling",
+      "grps": [
+        "ceiling"
+      ],
+      "name": "Дефоминовые наборы №2",
+      "desc": "9 шаров на потолок, цифра, 3 фигурки",
+      "price": 21000,
+      "colors": [
+        "#f5d58a",
+        "#ffffff",
+        "#a9c9e8"
+      ],
+      "on": true,
+      "img": "img/sets/ceiling-02.webp"
+    },
+    {
+      "id": "ceiling3",
+      "grp": "ceiling",
+      "grps": [
+        "ceiling"
+      ],
+      "name": "Дефоминовые наборы №3",
+      "desc": "10 шаров на потолок, 5 фигурок, цифра",
+      "price": 28000,
+      "colors": [
+        "#f5d58a",
+        "#ffffff",
+        "#a9c9e8"
+      ],
+      "on": true,
+      "img": "img/sets/ceiling-03.webp"
+    },
+    {
+      "id": "ceiling4",
+      "grp": "ceiling",
+      "grps": [
+        "ceiling"
+      ],
+      "name": "Дефоминовые наборы №4",
+      "desc": "7 шаров на потолок, фигурка",
+      "price": 10000,
+      "colors": [
+        "#f5d58a",
+        "#ffffff",
+        "#a9c9e8"
+      ],
+      "on": true,
+      "img": "img/sets/ceiling-04.webp"
+    },
+    {
+      "id": "ceiling5",
+      "grp": "ceiling",
+      "grps": [
+        "ceiling"
+      ],
+      "name": "Дефоминовые наборы №5",
+      "desc": "12 шаров на потолок, связка из 7 шаров, гигант с надписью, фигурка",
+      "price": 28500,
+      "colors": [
+        "#f5d58a",
+        "#ffffff",
+        "#a9c9e8"
+      ],
+      "on": true,
+      "img": "img/sets/ceiling-05.webp"
+    },
+    {
+      "id": "ceiling6",
+      "grp": "ceiling",
+      "grps": [
+        "ceiling"
+      ],
+      "name": "Дефоминовые наборы №6",
+      "desc": "Шары на потолок с фольгированными фигурками. Состав уточним в WhatsApp.",
+      "price": 0,
+      "colors": [
+        "#f5d58a",
+        "#ffffff",
+        "#a9c9e8"
+      ],
+      "on": true,
+      "img": "img/sets/ceiling-06.webp"
+    },
+    {
+      "id": "ceiling7",
+      "grp": "ceiling",
+      "grps": [
+        "ceiling"
+      ],
+      "name": "Дефоминовые наборы №7",
+      "desc": "13 шаров на потолок, 4 фигурки, цифра",
+      "price": 37500,
+      "colors": [
+        "#f5d58a",
+        "#ffffff",
+        "#a9c9e8"
+      ],
+      "on": true,
+      "img": "img/sets/ceiling-07.webp"
+    },
+    {
+      "id": "ceiling8",
+      "grp": "ceiling",
+      "grps": [
+        "ceiling"
+      ],
+      "name": "Дефоминовые наборы №8",
+      "desc": "16 шаров на потолок",
+      "price": 12800,
+      "colors": [
+        "#f5d58a",
+        "#ffffff",
+        "#a9c9e8"
+      ],
+      "on": true,
+      "img": "img/sets/ceiling-08.webp"
+    },
+    {
+      "id": "ceiling9",
+      "grp": "ceiling",
+      "grps": [
+        "ceiling"
+      ],
+      "name": "Дефоминовые наборы №9",
+      "desc": "12 шаров на потолок, цифра, фигурка",
+      "price": 16500,
+      "colors": [
+        "#f5d58a",
+        "#ffffff",
+        "#a9c9e8"
+      ],
+      "on": true,
+      "img": "img/sets/ceiling-09.webp"
+    },
+    {
+      "id": "gender1",
+      "grp": "gender",
+      "grps": [
+        "gender"
+      ],
+      "name": "Гендер-пати №1",
+      "desc": "3 стойки, две связки по 3 шаров с гелием",
+      "price": 13000,
+      "colors": [
+        "#a9c9e8",
+        "#f6c9d4",
         "#ffffff"
       ],
       "on": true,
-      "grps": [
-        "decor"
-      ]
+      "img": "img/sets/gender-01.webp"
     },
     {
-      "id": "p3",
-      "grp": "decor",
-      "name": "Оформление мероприятия",
-      "desc": "Тои, юбилеи, корпоративы — оформим зал под ключ",
-      "price": 0,
+      "id": "gender2",
+      "grp": "gender",
+      "grps": [
+        "gender"
+      ],
+      "name": "Гендер-пати №2",
+      "desc": "Набор шаров на гендер-пати.",
+      "price": 6500,
       "colors": [
-        "#e7c6a8",
-        "#ffffff",
-        "#c9a227"
+        "#a9c9e8",
+        "#f6c9d4",
+        "#ffffff"
       ],
       "on": true,
+      "img": "img/sets/gender-02.webp"
+    },
+    {
+      "id": "gender3",
+      "grp": "gender",
       "grps": [
-        "decor"
-      ]
+        "gender"
+      ],
+      "name": "Гендер-пати №3",
+      "desc": "Коробка-сюрприз, 7 шаров с гелием, звезда",
+      "price": 10500,
+      "colors": [
+        "#a9c9e8",
+        "#f6c9d4",
+        "#ffffff"
+      ],
+      "on": true,
+      "img": "img/sets/gender-03.webp"
+    },
+    {
+      "id": "gender4",
+      "grp": "gender",
+      "grps": [
+        "gender"
+      ],
+      "name": "Гендер-пати №4",
+      "desc": "Гигант с надписью, 7 шаров с гелием, 3 сердечка",
+      "price": 17000,
+      "colors": [
+        "#a9c9e8",
+        "#f6c9d4",
+        "#ffffff"
+      ],
+      "on": true,
+      "img": "img/sets/gender-04.webp"
+    },
+    {
+      "id": "gender5",
+      "grp": "gender",
+      "grps": [
+        "gender"
+      ],
+      "name": "Гендер-пати №5",
+      "desc": "Гигант с надписью, 10 шаров с гелием",
+      "price": 16000,
+      "colors": [
+        "#a9c9e8",
+        "#f6c9d4",
+        "#ffffff"
+      ],
+      "on": true,
+      "img": "img/sets/gender-05.webp"
+    },
+    {
+      "id": "gender6",
+      "grp": "gender",
+      "grps": [
+        "gender"
+      ],
+      "name": "Гендер-пати №6",
+      "desc": "Гигант с надписью, 10 шаров с гелием",
+      "price": 16000,
+      "colors": [
+        "#a9c9e8",
+        "#f6c9d4",
+        "#ffffff"
+      ],
+      "on": true,
+      "img": "img/sets/gender-06.webp"
+    },
+    {
+      "id": "gender7",
+      "grp": "gender",
+      "grps": [
+        "gender"
+      ],
+      "name": "Гендер-пати №7",
+      "desc": "Гигант с надписью, 2 фигурки, 2 сердца, 12 шаров с гелием",
+      "price": 28500,
+      "colors": [
+        "#a9c9e8",
+        "#f6c9d4",
+        "#ffffff"
+      ],
+      "on": true,
+      "img": "img/sets/gender-07.webp"
+    },
+    {
+      "id": "gender8",
+      "grp": "gender",
+      "grps": [
+        "gender"
+      ],
+      "name": "Гендер-пати №8",
+      "desc": "2 фигурки, 4 сердца, 16 шаров с гелием",
+      "price": 20000,
+      "colors": [
+        "#a9c9e8",
+        "#f6c9d4",
+        "#ffffff"
+      ],
+      "on": true,
+      "img": "img/sets/gender-08.webp"
+    },
+    {
+      "id": "hen1",
+      "grp": "hen",
+      "grps": [
+        "hen"
+      ],
+      "name": "Девичник №1",
+      "desc": "Гигант с надписью, 5 шаров с гелием",
+      "price": 13500,
+      "colors": [
+        "#f6c9d4",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/hen-01.webp"
+    },
+    {
+      "id": "hen2",
+      "grp": "hen",
+      "grps": [
+        "hen"
+      ],
+      "name": "Девичник №2",
+      "desc": "Гигант с надписью, колечко, 10 шаров с гелием",
+      "price": 21000,
+      "colors": [
+        "#f6c9d4",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/hen-02.webp"
+    },
+    {
+      "id": "hen3",
+      "grp": "hen",
+      "grps": [
+        "hen"
+      ],
+      "name": "Девичник №3",
+      "desc": "Гигант с надписью, 8 шаров на потолок, 5 фигурок, 2 сердечка",
+      "price": 38500,
+      "colors": [
+        "#f6c9d4",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/hen-03.webp"
+    },
+    {
+      "id": "hen4",
+      "grp": "hen",
+      "grps": [
+        "hen"
+      ],
+      "name": "Девичник №4",
+      "desc": "Гигант с надписью, 10 шаров, колечко",
+      "price": 21000,
+      "colors": [
+        "#f6c9d4",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/hen-04.webp"
+    },
+    {
+      "id": "hen5",
+      "grp": "hen",
+      "grps": [
+        "hen"
+      ],
+      "name": "Девичник №5",
+      "desc": "Баблс с надписью, колечко, 7 шаров, 3 сердечка",
+      "price": 21000,
+      "colors": [
+        "#f6c9d4",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/hen-05.webp"
+    },
+    {
+      "id": "hen6",
+      "grp": "hen",
+      "grps": [
+        "hen"
+      ],
+      "name": "Девичник №6",
+      "desc": "Гигант с надписью, 5 шаров с гелием",
+      "price": 13500,
+      "colors": [
+        "#f6c9d4",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/hen-06.webp"
+    },
+    {
+      "id": "hen7",
+      "grp": "hen",
+      "grps": [
+        "hen"
+      ],
+      "name": "Девичник №7",
+      "desc": "Гигант с надписью, 9 шаров с бантиками",
+      "price": 15500,
+      "colors": [
+        "#f6c9d4",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/hen-07.webp"
+    },
+    {
+      "id": "hen8",
+      "grp": "hen",
+      "grps": [
+        "hen"
+      ],
+      "name": "Девичник №8",
+      "desc": "Колечко, 6 шаров с гелием",
+      "price": 8200,
+      "colors": [
+        "#f6c9d4",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/hen-08.webp"
+    },
+    {
+      "id": "hen9",
+      "grp": "hen",
+      "grps": [
+        "hen"
+      ],
+      "name": "Девичник №9",
+      "desc": "Баблс с надписью, колечко, 5 шаров с гелием",
+      "price": 14800,
+      "colors": [
+        "#f6c9d4",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/hen-09.webp"
+    },
+    {
+      "id": "hen10",
+      "grp": "hen",
+      "grps": [
+        "hen"
+      ],
+      "name": "Девичник №10",
+      "desc": "Колечко, 7 шаров с гелием, 3 сердечка",
+      "price": 12500,
+      "colors": [
+        "#f6c9d4",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/hen-10.webp"
+    },
+    {
+      "id": "syrga1",
+      "grp": "syrga",
+      "grps": [
+        "syrga"
+      ],
+      "name": "Сырға салу №1",
+      "desc": "Среднее сердце с надписью, 5 сердечек",
+      "price": 15000,
+      "colors": [
+        "#f3b6c8",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/syrga-01.webp"
+    },
+    {
+      "id": "syrga2",
+      "grp": "syrga",
+      "grps": [
+        "syrga"
+      ],
+      "name": "Сырға салу №2",
+      "desc": "Гигант с надписью, 6 сердечек",
+      "price": 16000,
+      "colors": [
+        "#f3b6c8",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/syrga-02.webp"
+    },
+    {
+      "id": "syrga3",
+      "grp": "syrga",
+      "grps": [
+        "syrga"
+      ],
+      "name": "Сырға салу №3",
+      "desc": "Гигант с надписью, 7 сердечек",
+      "price": 17000,
+      "colors": [
+        "#f3b6c8",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/syrga-03.webp"
+    },
+    {
+      "id": "syrga4",
+      "grp": "syrga",
+      "grps": [
+        "syrga"
+      ],
+      "name": "Сырға салу №4",
+      "desc": "Гигант с надписью, 5 шаров с гелием",
+      "price": 12500,
+      "colors": [
+        "#f3b6c8",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/syrga-04.webp"
+    },
+    {
+      "id": "syrga5",
+      "grp": "syrga",
+      "grps": [
+        "syrga"
+      ],
+      "name": "Сырға салу №5",
+      "desc": "Гигант с надписью, 5 шаров, 3 сердечка",
+      "price": 15500,
+      "colors": [
+        "#f3b6c8",
+        "#ffffff",
+        "#d9b26b"
+      ],
+      "on": true,
+      "img": "img/sets/syrga-05.webp"
+    },
+    {
+      "id": "stand1",
+      "grp": "stand",
+      "grps": [
+        "stand"
+      ],
+      "name": "На стойке №1",
+      "desc": "Композиция из шаров на стойке.",
+      "price": 6500,
+      "colors": [
+        "#f7c8d4",
+        "#ffffff",
+        "#f5d58a"
+      ],
+      "on": true,
+      "img": "img/sets/stand-01.webp"
+    },
+    {
+      "id": "stand2",
+      "grp": "stand",
+      "grps": [
+        "stand"
+      ],
+      "name": "На стойке №2",
+      "desc": "Композиция из шаров на стойке.",
+      "price": 12500,
+      "colors": [
+        "#f7c8d4",
+        "#ffffff",
+        "#f5d58a"
+      ],
+      "on": true,
+      "img": "img/sets/stand-02.webp"
+    },
+    {
+      "id": "stand3",
+      "grp": "stand",
+      "grps": [
+        "stand"
+      ],
+      "name": "На стойке №3",
+      "desc": "Композиция из шаров на стойке.",
+      "price": 8000,
+      "colors": [
+        "#f7c8d4",
+        "#ffffff",
+        "#f5d58a"
+      ],
+      "on": true,
+      "img": "img/sets/stand-03.webp"
+    },
+    {
+      "id": "stand4",
+      "grp": "stand",
+      "grps": [
+        "stand"
+      ],
+      "name": "На стойке №4",
+      "desc": "Композиция из шаров на стойке.",
+      "price": 6500,
+      "colors": [
+        "#f7c8d4",
+        "#ffffff",
+        "#f5d58a"
+      ],
+      "on": true,
+      "img": "img/sets/stand-04.webp"
+    },
+    {
+      "id": "stand5",
+      "grp": "stand",
+      "grps": [
+        "stand"
+      ],
+      "name": "На стойке №5",
+      "desc": "Композиция из шаров на стойке.",
+      "price": 6500,
+      "colors": [
+        "#f7c8d4",
+        "#ffffff",
+        "#f5d58a"
+      ],
+      "on": true,
+      "img": "img/sets/stand-05.webp"
+    },
+    {
+      "id": "stand6",
+      "grp": "stand",
+      "grps": [
+        "stand"
+      ],
+      "name": "На стойке №6",
+      "desc": "Композиция из шаров на стойке.",
+      "price": 6500,
+      "colors": [
+        "#f7c8d4",
+        "#ffffff",
+        "#f5d58a"
+      ],
+      "on": true,
+      "img": "img/sets/stand-06.webp"
+    },
+    {
+      "id": "stand7",
+      "grp": "stand",
+      "grps": [
+        "stand"
+      ],
+      "name": "На стойке №7",
+      "desc": "Композиция из шаров на стойке.",
+      "price": 6500,
+      "colors": [
+        "#f7c8d4",
+        "#ffffff",
+        "#f5d58a"
+      ],
+      "on": true,
+      "img": "img/sets/stand-07.webp"
+    },
+    {
+      "id": "stand8",
+      "grp": "stand",
+      "grps": [
+        "stand"
+      ],
+      "name": "На стойке №8",
+      "desc": "Композиция из шаров на стойке.",
+      "price": 6500,
+      "colors": [
+        "#f7c8d4",
+        "#ffffff",
+        "#f5d58a"
+      ],
+      "on": true,
+      "img": "img/sets/stand-08.webp"
+    },
+    {
+      "id": "stand9",
+      "grp": "stand",
+      "grps": [
+        "stand"
+      ],
+      "name": "На стойке №9",
+      "desc": "Композиция из шаров на стойке.",
+      "price": 6500,
+      "colors": [
+        "#f7c8d4",
+        "#ffffff",
+        "#f5d58a"
+      ],
+      "on": true,
+      "img": "img/sets/stand-09.webp"
+    },
+    {
+      "id": "stand10",
+      "grp": "stand",
+      "grps": [
+        "stand"
+      ],
+      "name": "На стойке №10",
+      "desc": "Композиция из шаров на стойке.",
+      "price": 9000,
+      "colors": [
+        "#f7c8d4",
+        "#ffffff",
+        "#f5d58a"
+      ],
+      "on": true,
+      "img": "img/sets/stand-10.webp"
+    },
+    {
+      "id": "easel1",
+      "grp": "easel",
+      "grps": [
+        "easel"
+      ],
+      "name": "Мольберты №1",
+      "desc": "Фотозона из шаров с табличкой на мольберте. Имя и надпись — по вашему желанию.",
+      "price": 10000,
+      "colors": [
+        "#d9b26b",
+        "#ffffff",
+        "#f3b6c8"
+      ],
+      "on": true,
+      "img": "img/sets/easel-01.webp"
+    },
+    {
+      "id": "easel2",
+      "grp": "easel",
+      "grps": [
+        "easel"
+      ],
+      "name": "Мольберты №2",
+      "desc": "Фотозона из шаров с табличкой на мольберте. Имя и надпись — по вашему желанию.",
+      "price": 10000,
+      "colors": [
+        "#d9b26b",
+        "#ffffff",
+        "#f3b6c8"
+      ],
+      "on": true,
+      "img": "img/sets/easel-02.webp"
+    },
+    {
+      "id": "easel3",
+      "grp": "easel",
+      "grps": [
+        "easel"
+      ],
+      "name": "Мольберты №3",
+      "desc": "Фотозона из шаров с табличкой на мольберте. Имя и надпись — по вашему желанию.",
+      "price": 10000,
+      "colors": [
+        "#d9b26b",
+        "#ffffff",
+        "#f3b6c8"
+      ],
+      "on": true,
+      "img": "img/sets/easel-03.webp"
+    },
+    {
+      "id": "easel4",
+      "grp": "easel",
+      "grps": [
+        "easel"
+      ],
+      "name": "Мольберты №4",
+      "desc": "Фотозона из шаров с табличкой на мольберте. Имя и надпись — по вашему желанию.",
+      "price": 10000,
+      "colors": [
+        "#d9b26b",
+        "#ffffff",
+        "#f3b6c8"
+      ],
+      "on": true,
+      "img": "img/sets/easel-04.webp"
+    },
+    {
+      "id": "easel5",
+      "grp": "easel",
+      "grps": [
+        "easel"
+      ],
+      "name": "Мольберты №5",
+      "desc": "Фотозона из шаров с табличкой на мольберте. Имя и надпись — по вашему желанию.",
+      "price": 10000,
+      "colors": [
+        "#d9b26b",
+        "#ffffff",
+        "#f3b6c8"
+      ],
+      "on": true,
+      "img": "img/sets/easel-05.webp"
+    },
+    {
+      "id": "easel6",
+      "grp": "easel",
+      "grps": [
+        "easel"
+      ],
+      "name": "Мольберты №6",
+      "desc": "Фотозона из шаров с табличкой на мольберте. Имя и надпись — по вашему желанию.",
+      "price": 10000,
+      "colors": [
+        "#d9b26b",
+        "#ffffff",
+        "#f3b6c8"
+      ],
+      "on": true,
+      "img": "img/sets/easel-06.webp"
+    },
+    {
+      "id": "easel7",
+      "grp": "easel",
+      "grps": [
+        "easel"
+      ],
+      "name": "Мольберты №7",
+      "desc": "Фотозона из шаров с табличкой на мольберте. Имя и надпись — по вашему желанию.",
+      "price": 10000,
+      "colors": [
+        "#d9b26b",
+        "#ffffff",
+        "#f3b6c8"
+      ],
+      "on": true,
+      "img": "img/sets/easel-07.webp"
+    },
+    {
+      "id": "easel8",
+      "grp": "easel",
+      "grps": [
+        "easel"
+      ],
+      "name": "Мольберты №8",
+      "desc": "Фотозона из шаров с табличкой на мольберте. Имя и надпись — по вашему желанию.",
+      "price": 10000,
+      "colors": [
+        "#d9b26b",
+        "#ffffff",
+        "#f3b6c8"
+      ],
+      "on": true,
+      "img": "img/sets/easel-08.webp"
+    },
+    {
+      "id": "easel9",
+      "grp": "easel",
+      "grps": [
+        "easel"
+      ],
+      "name": "Мольберты №9",
+      "desc": "Фотозона из шаров с табличкой на мольберте. Имя и надпись — по вашему желанию.",
+      "price": 10000,
+      "colors": [
+        "#d9b26b",
+        "#ffffff",
+        "#f3b6c8"
+      ],
+      "on": true,
+      "img": "img/sets/easel-09.webp"
     }
   ],
   "course": {
     "on": true,
     "title": "Авторский курс «Шар-бизнес с нуля» — 3 дня",
-    "text": "Научим собирать связки и фотозоны, работать с гелием, считать себестоимость и находить клиентов. Обучение на казахском и русском."
+    "text": "Научим собирать связки и фотозоны, работать с гелием, считать себестоимость и находить клиентов. Обучение на казахском и русском.",
+    "photos": [
+      "img/sets/course-01.webp",
+      "img/sets/course-02.webp",
+      "img/sets/course-03.webp",
+      "img/sets/course-04.webp",
+      "img/sets/course-05.webp",
+      "img/sets/course-06.webp",
+      "img/sets/course-07.webp",
+      "img/sets/course-08.webp"
+    ]
   },
   "faq": [
     {

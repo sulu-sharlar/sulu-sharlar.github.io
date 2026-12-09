@@ -9,18 +9,10 @@
   /* старые коллажи-акции (раздел «Акции» скрыт, оставлены как есть) */
   function promo(c) { return IG(c, 900, 700, 82); }
   window.SS_PICS = {
-    items: {
-      v1: card('Dbu5vbFOkaQ'), v2: card('DapkwWdjjdq'), v3: card('DacoWguE7yl'),
-      b1: card('DKeGUbGMwCy'), b2: card('DHntK5nM_50'), b3: card('DYCbIqUjIaI'),
-      l1: card('DapiLQ0DtSP'), l2: card('Dacn3b1jnH7'), l3: card('DFch_1wix8d'),
-      g1: card('Dacofpkk63Q'), g2: card('DKeGWiXM_iD'),
-      p1: card('DZpguCsMUZN'), p2: card('Deo5lvpu1MG'), p3: card('DTE0vj_iJ4D')
-    },
-    groups: {
-      vypiska: card('Dbu5vbFOkaQ'), vyp_girl: card('Dbu5vbFOkaQ'), vyp_boy: card('DapkwWdjjdq'), women: card('DapiLQ0DtSP'), men: card('DKsAcytomdA'), boys: card('DUDOq0MjCfw'),
-      girls: card('DE7H1B4uu8c'), decor: card('DTE0vj_iJ4D'), gender: card('Dacofpkk63Q')
-    },
-    promo: [promo('Df6xHx4OUuW'), promo('DgFNnjYjugG'), promo('DgFHfQ8DraD')],
+    items: {},
+    groups: {},
+    promo: [],
+    /* 09.12.2026: фото наборов, категорий и акций теперь свои (img/sets), старые из Instagram убраны */
     hero: [IG('DacoWguE7yl', 900, 1100, 86), IG('DapkwWdjjdq', 700, 820, 85)]
   };
 })();
